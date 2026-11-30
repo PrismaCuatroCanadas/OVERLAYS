@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Overlay Marcador</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bebas+Neue&family=Montserrat:wght@600;800&family=Oswald:wght@500;700&family=Poppins:wght@600;800&family=Roboto+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;background:transparent;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#pos{position:absolute;width:max-content}
+#stack{display:flex;flex-direction:column;align-items:stretch;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45));transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .5s ease}
+#stack.off{opacity:0}
+#stack.off.top{transform:translateY(-40px)}
+#stack.off.bottom{transform:translateY(40px)}
+#bar{display:flex;align-items:stretch;height:84px;align-self:center}
+.info{display:none;align-self:center;max-width:100%;overflow:hidden;box-sizing:border-box;text-align:center;font-size:24px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:6px 28px;white-space:nowrap}
+#infoA{border-radius:8px 8px 0 0}#infoB{border-radius:0 0 8px 8px}
+.team{display:flex;align-items:center;gap:14px;background:var(--bg);color:var(--tc);flex:1 1 auto;min-width:0}
+#th{padding-right:22px}#ta{padding-left:22px}
+.strip{width:14px;align-self:stretch;flex:none}
+.logo{height:62px;max-width:92px;object-fit:contain;display:none;flex:none}
+.nm{font-size:36px;font-weight:700;text-transform:uppercase;letter-spacing:1px;white-space:nowrap;flex:1 1 auto;min-width:0;overflow:hidden}
+#ta .nm{text-align:right}
+#bar.fixed .team{flex:1 1 0}
+.sc{min-width:72px;display:flex;align-items:center;justify-content:center;font-size:54px;font-weight:800;padding:0 12px;background:var(--sbg);color:var(--sfg)}
+#mid{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:170px;padding:0 18px;background:var(--tmbg);color:var(--tmfg)}
+#tm{font-size:38px;font-weight:800;line-height:1}
+#pd{font-size:19px;font-weight:700;letter-spacing:1px;margin-top:3px;white-space:nowrap;text-transform:uppercase}
+#pens{display:none;justify-content:space-between;gap:24px;margin-top:8px}
+.pg{display:flex;gap:8px;padding:8px 14px;background:var(--bg);border-radius:8px;border-bottom:5px solid #fff}
+.dot{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.dot.e{border:3px solid rgba(255,255,255,.35)}
+.dot.g{background:#16a34a}.dot.m{background:#dc2626}
+.dot svg{width:22px;height:22px}
+#goal{position:absolute;left:0;right:0;text-align:center;opacity:0;transform:scale(.7);transition:all .35s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
+#goal.show{opacity:1;transform:scale(1)}
+#goal span{display:inline-block;padding:8px 34px;font-size:42px;font-weight:800;letter-spacing:2px;color:#fff;text-transform:uppercase;border-radius:6px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+</style></head>
+<body>
+<div id="stage"><div id="pos">
+  <div id="stack" class="off top">
+    <div class="info" id="infoA"></div>
+    <div id="bar">
+      <div class="team" id="th"><i class="strip"></i><img class="logo"><span class="nm"></span></div>
+      <div class="sc" id="sh">0</div>
+      <div id="mid"><div id="tm">00:00</div><div id="pd"></div></div>
+      <div class="sc" id="sa">0</div>
+      <div class="team" id="ta"><span class="nm"></span><img class="logo"><i class="strip"></i></div>
+    </div>
+    <div class="info" id="infoB"></div>
+    <div id="pens"><div class="pg" id="pg_h"></div><div class="pg" id="pg_a"></div></div>
+  </div>
+  <div id="goal"><span></span></div>
+</div></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="backend.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+function rgba(hex, a) {
+  let h = hex.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join('');
+  const n = parseInt(h, 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`;
+}
+function grad(a, b, d) { return `linear-gradient(${{ v: '180deg', h: '90deg', d: '135deg' }[d] || '180deg'},${a},${b})`; }
+function fit() { $('stage').style.transform = `scale(${Math.min(innerWidth / 1920, innerHeight / 1080)})`; }
+addEventListener('resize', fit); fit();
+
+const OK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+const NO = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg>';
+
+let S = null, off = 0, prev = null, goalT = null;
+
+function side(id, t, st) {
+  const el = $(id), img = el.querySelector('.logo');
+  el.querySelector('.strip').style.background = t.color;
+  el.querySelector('.nm').textContent = st.useShort ? t.short : t.name;
+  if (t.logo) { img.src = t.logo; img.style.display = 'block'; } else { img.style.display = 'none'; }
+}
+function fillPens(id, arr, color) {
+  const el = $(id), n = Math.max(5, arr.length);
+  el.style.borderBottomColor = color;
+  let h = '';
+  for (let i = 0; i < n; i++) h += i < arr.length ? (arr[i] ? `<div class="dot g">${OK}</div>` : `<div class="dot m">${NO}</div>`) : '<div class="dot e"></div>';
+  el.innerHTML = h;
+}
+function flash(team) {
+  const g = $('goal'), sp = g.querySelector('span');
+  sp.textContent = '¡GOL! ' + team.name; sp.style.background = team.color;
+  g.classList.add('show'); clearTimeout(goalT);
+  goalT = setTimeout(() => g.classList.remove('show'), 5000);
+}
+
+function render(d) {
+  S = d; const sc = d.score, st = sc.style;
+  const pos = $('pos'), stack = $('stack'), goal = $('goal');
+  const v = st.position.startsWith('top') ? 'top' : 'bottom', hz = st.position.split('-')[1];
+  pos.style.cssText = 'position:absolute;width:max-content;';
+  pos.style[v] = st.margin + 'px';
+  let tx = '';
+  if (hz === 'left') pos.style.left = st.margin + 'px';
+  else if (hz === 'right') pos.style.right = st.margin + 'px';
+  else { pos.style.left = '50%'; tx = 'translateX(-50%) '; }
+  pos.style.transformOrigin = v + ' ' + hz;
+  pos.style.transform = tx + `scale(${st.scale / 100})`;
+  goal.style.top = v === 'top' ? '100%' : 'auto'; goal.style.bottom = v === 'bottom' ? '100%' : 'auto';
+  goal.style.margin = v === 'top' ? '10px 0 0' : '0 0 10px';
+  stack.className = (sc.visible ? '' : 'off ') + v;
+  stack.style.fontFamily = `'${st.fontCustom || st.font}', Impact, Arial, sans-serif`;
+  goal.style.fontFamily = stack.style.fontFamily; // el aviso de GOL usa la misma letra del marcador
+  if (st.widthAuto === false) { stack.style.width = st.widthPx + 'px'; $('bar').style.alignSelf = 'stretch'; }
+  else { stack.style.width = ''; $('bar').style.alignSelf = 'center'; }
+  $('bar').classList.toggle('fixed', st.widthAuto === false);
+  const bs = stack.style;
+  bs.setProperty('--bg', rgba(st.bg, st.bgOpacity / 100)); bs.setProperty('--tc', st.textColor);
+  bs.setProperty('--sbg', st.scoreBg); bs.setProperty('--sfg', st.scoreColor);
+  bs.setProperty('--tmbg', grad(st.timeBg, st.timeBg2, st.timeGrad)); bs.setProperty('--tmfg', st.timeColor);
+  side('th', sc.home, st); side('ta', sc.away, st);
+  $('sh').textContent = sc.home.score; $('sa').textContent = sc.away.score;
+  $('tm').style.display = st.showClock ? 'block' : 'none';
+  $('pd').style.display = st.showPeriod && sc.period ? 'block' : 'none'; $('pd').textContent = sc.period;
+  $('mid').style.display = (st.showClock || (st.showPeriod && sc.period)) ? 'flex' : 'none';
+  // torneo / estadio (arriba o abajo del marcador)
+  $('infoA').style.display = $('infoB').style.display = 'none';
+  const txt = [sc.title, sc.venue].filter(Boolean).join('   •   ');
+  if (st.showInfo && txt) {
+    const el = $(st.infoPos === 'above' ? 'infoA' : 'infoB');
+    el.style.display = 'block'; el.textContent = txt;
+    el.style.background = grad(st.infoBg, st.infoBg2, 'h'); el.style.color = st.infoColor;
+  }
+  // penales
+  const pe = sc.pens;
+  if (pe && pe.show) { $('pens').style.display = 'flex'; fillPens('pg_h', pe.home || [], sc.home.color); fillPens('pg_a', pe.away || [], sc.away.color); }
+  else $('pens').style.display = 'none';
+  if (prev && st.goalFlash && sc.visible && !(pe && pe.show)) {
+    if (sc.home.score > prev.h) flash(sc.home);
+    else if (sc.away.score > prev.a) flash(sc.away);
+  }
+  prev = { h: sc.home.score, a: sc.away.score };
+  fitNames();
+}
+// Con ancho fijo, reduce la letra del nombre solo si no cabe
+function fitNames() {
+  document.querySelectorAll('.nm').forEach(el => {
+    let s = 36; el.style.fontSize = s + 'px';
+    if (S && S.score.style.widthAuto === false) {
+      while (el.scrollWidth > el.clientWidth + 1 && s > 12) { s--; el.style.fontSize = s + 'px'; }
+    }
+  });
+  document.querySelectorAll('.info').forEach(el => {
+    let s = 24; el.style.fontSize = s + 'px';
+    if (S && S.score.style.widthAuto === false && el.style.display !== 'none') {
+      while (el.scrollWidth > el.clientWidth + 1 && s > 10) { s--; el.style.fontSize = s + 'px'; }
+    }
+  });
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (S) render(S); });
+
+setInterval(() => {
+  if (!S) return;
+  const c = S.clock; let t = c.base;
+  if (c.running) { const dt = (Date.now() + off - c.startedAt) / 1000; t += c.dir === 'down' ? -dt : dt; }
+  t = Math.max(0, Math.floor(t));
+  $('tm').textContent = String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
+}, 200);
+
+OV.subscribe(d => { try { off = d.serverNow - Date.now(); render(d); } catch (err) { console.error(err); } });
+</script></body></html>

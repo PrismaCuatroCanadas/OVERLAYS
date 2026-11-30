@@ -1,0 +1,8 @@
+{
+  "rules": {
+    "overlay": {
+      ".read": true,
+      ".write": "auth != null"
+    }
+  }
+}

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Overlay Titular</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bebas+Neue&family=Montserrat:wght@600;800&family=Oswald:wght@500;700&family=Poppins:wght@600;800&family=Roboto+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;background:transparent;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#pos{position:absolute}
+#lt{display:flex;flex-direction:column;align-items:stretch;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .6s ease}
+#lt.off{opacity:0}
+#lt.off.slide.left,#lt.off.slide.center{transform:translateX(-130%)}
+#lt.off.slide.right{transform:translateX(130%)}
+#lt.off.rise{transform:translateY(80px)}
+#top{display:flex;align-items:flex-end;gap:16px}
+#logo{position:absolute;display:none;height:auto;object-fit:contain}
+#logo.pulse{animation:pulse 2s ease-in-out infinite}
+#logo.float{animation:float 3s ease-in-out infinite}
+#logo.glow{animation:glow 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 2px rgba(255,255,255,.2))}50%{filter:drop-shadow(0 0 16px rgba(255,255,255,.95))}}
+#tagg{display:flex;align-items:stretch}
+#tag,#clock{font-size:30px;font-weight:700;letter-spacing:3px;padding:6px 24px;line-height:1.2;text-transform:uppercase;display:flex;align-items:center;white-space:nowrap}
+#clock{letter-spacing:2px}
+#dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:currentColor;margin-right:12px;animation:blink 1.1s steps(2,start) infinite}
+@keyframes blink{50%{opacity:.15}}
+#box{box-sizing:border-box;padding:18px 32px 20px 32px;border-left:14px solid #fc0}
+#title{line-height:1.05;font-weight:700}
+#subbox{box-sizing:border-box;padding:10px 32px 12px 32px;border-left:14px solid #fc0;display:none}
+#sub{line-height:1.2;font-weight:500}
+</style></head>
+<body>
+<div id="stage"><img id="logo" alt=""><div id="pos"><div id="lt" class="off slide left">
+  <div id="top">
+    <div id="tagg"><div id="tag"><i id="dot"></i><span id="tagt"></span></div><div id="clock"></div></div>
+  </div>
+  <div id="box"><div id="title"></div></div>
+  <div id="subbox"><div id="sub"></div></div>
+</div></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="backend.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+function rgba(hex, a) {
+  let h = hex.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join('');
+  const n = parseInt(h, 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`;
+}
+function fit() { $('stage').style.transform = `scale(${Math.min(innerWidth / 1920, innerHeight / 1080)})`; }
+addEventListener('resize', fit); fit();
+
+let fmt12 = false;
+function nowText() {
+  const d = new Date(); let h = d.getHours(); const m = String(d.getMinutes()).padStart(2, '0');
+  if (fmt12) { const ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return h + ':' + m + ' ' + ap; }
+  return String(h).padStart(2, '0') + ':' + m;
+}
+function tick() { $('clock').textContent = nowText(); }
+setInterval(tick, 1000);
+
+function render(h) {
+  const st = h.style, pos = $('pos'), lt = $('lt'), r = st.radius;
+  pos.style.bottom = st.bottom + 'px'; pos.style.width = st.width + 'px';
+  pos.style.left = pos.style.right = 'auto';
+  if (st.align === 'left') pos.style.left = st.side + 'px';
+  else if (st.align === 'right') pos.style.right = st.side + 'px';
+  else pos.style.left = ((1920 - st.width) / 2) + 'px';
+  lt.className = (h.visible ? 'on' : 'off') + ' ' + st.anim + ' ' + st.align;
+  const font = `'${st.fontCustom || st.font}', Impact, Arial, sans-serif`;
+  const tr = st.uppercase ? 'uppercase' : 'none';
+  fmt12 = h.timeFmt === '12';
+
+  const showTag = h.tagVisible && !!h.tag, showClock = !!h.showTime, hasLogo = !!h.logo;
+  const hasTop = showTag || showClock;
+  const tag = $('tag'), clock = $('clock');
+  tag.style.display = showTag ? 'flex' : 'none';
+  $('tagt').textContent = h.tag; $('dot').style.display = h.tagDot ? 'inline-block' : 'none';
+  $('dot').style.background = st.dotColor || '#ef4444';
+  tag.style.background = st.tagBg; tag.style.color = st.tagColor; tag.style.fontFamily = font;
+  tag.style.borderRadius = `${r}px ${showClock ? 0 : r}px 0 0`;
+  clock.style.display = showClock ? 'flex' : 'none';
+  clock.style.background = st.clockBg; clock.style.color = st.clockColor; clock.style.fontFamily = font;
+  clock.style.borderRadius = `${showTag ? 0 : r}px ${r}px 0 0`;
+  tick();
+  $('tagg').style.display = hasTop ? 'flex' : 'none';
+
+  // logo en una esquina de la pantalla (independiente del titular)
+  const logo = $('logo');
+  const side = ({ left: 'tl', right: 'tr' })[h.logoSide] || h.logoSide || 'tr';
+  if (hasLogo && h.logoVisible !== false) {
+    if (logo.getAttribute('src') !== h.logo) logo.src = h.logo;
+    logo.style.display = 'block';
+  } else logo.style.display = 'none';
+  logo.style.top = logo.style.bottom = logo.style.left = logo.style.right = 'auto';
+  logo.style[side[0] === 't' ? 'top' : 'bottom'] = (h.logoMargin || 0) + 'px';
+  logo.style[side[1] === 'l' ? 'left' : 'right'] = (h.logoMargin || 0) + 'px';
+  logo.style.width = h.logoSize + 'px';
+  logo.className = h.logoAnim && h.logoAnim !== 'none' ? h.logoAnim : '';
+  $('top').style.display = hasTop ? 'flex' : 'none';
+
+  const hasSub = !!(h.subtitle && h.subtitle.trim());
+  const tagAtLeft = hasTop;
+  const box = $('box');
+  box.style.background = rgba(st.bg, st.bgOpacity / 100); box.style.borderLeftColor = st.accent;
+  box.style.borderRadius = `${tagAtLeft ? 0 : r}px ${r}px ${hasSub ? 0 : r}px ${hasSub ? 0 : r}px`;
+  const t = $('title'); t.textContent = h.title; t.style.fontSize = st.titleSize + 'px'; t.style.color = st.titleColor; t.style.fontFamily = font; t.style.textTransform = tr;
+  const sb = $('subbox'), s = $('sub');
+  sb.style.display = hasSub ? 'block' : 'none';
+  sb.style.background = rgba(st.subBg, st.subBgOpacity / 100); sb.style.borderLeftColor = st.accent;
+  sb.style.borderRadius = `0 0 ${r}px ${r}px`;
+  s.textContent = h.subtitle; s.style.fontSize = st.subSize + 'px'; s.style.color = st.subColor; s.style.fontFamily = font;
+}
+OV.subscribe(d => { try { render(d.headline); } catch (err) { console.error(err); } });
+</script></body></html>
