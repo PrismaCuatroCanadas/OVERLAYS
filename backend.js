@@ -22,6 +22,7 @@
     score: {
       visible: false, title: '', venue: '', period: '1ER TIEMPO',
       pens: { show: false, home: [], away: [] },
+      final: { show: false, label: 'RESULTADO FINAL' },
       home: { name: 'LOCAL', short: 'LOC', logo: '', color: '#1d4ed8', score: 0 },
       away: { name: 'VISITANTE', short: 'VIS', logo: '', color: '#dc2626', score: 0 },
       style: {
@@ -30,7 +31,8 @@
         showInfo: true, infoPos: 'below', infoBg: '#14532d', infoBg2: '#22c55e', infoColor: '#ffffff',
         widthAuto: true, widthPx: 1000,
         position: 'top-left', scale: 100, margin: 40,
-        useShort: false, showClock: true, showPeriod: true, goalFlash: true
+        useShort: false, showClock: true, showPeriod: true, goalFlash: true,
+        finalBg: '#000000', finalBgOpacity: 65, finalScale: 100
       }
     },
     clock: { running: false, base: 0, startedAt: 0, dir: 'up' },

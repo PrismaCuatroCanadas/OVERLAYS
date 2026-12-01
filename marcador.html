@@ -29,6 +29,20 @@ html,body{margin:0;padding:0;background:transparent;overflow:hidden}
 .dot.e{border:3px solid rgba(255,255,255,.35)}
 .dot.g{background:#16a34a}.dot.m{background:#dc2626}
 .dot svg{width:22px;height:22px}
+#final{position:absolute;left:0;top:0;width:1920px;bottom:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transform:scale(.82);transition:opacity .45s ease,transform .6s cubic-bezier(.2,1.2,.3,1)}
+#final.show{opacity:1;transform:scale(1);transition-delay:.3s}
+#fcard{display:flex;flex-direction:column;align-items:center;padding:0 70px 44px;border-radius:30px;overflow:hidden;color:#fff;filter:drop-shadow(0 10px 30px rgba(0,0,0,.5));text-transform:uppercase}
+#flabel{align-self:stretch;text-align:center;font-size:44px;font-weight:800;letter-spacing:8px;padding:14px 40px;margin:0 -70px 34px}
+#frow{display:flex;align-items:center;gap:50px}
+.fteam{width:420px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.flogo{height:250px;max-width:360px;object-fit:contain;display:none}
+.fph{width:230px;height:230px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:90px;font-weight:800}
+.fname{width:100%;text-align:center;font-size:58px;font-weight:700;letter-spacing:1px;white-space:nowrap;overflow:hidden}
+.fbar{display:block;height:10px;width:70%;border-radius:5px}
+#fscore{display:flex;align-items:center;gap:26px;font-size:230px;font-weight:800;line-height:1}
+#fscore .fdash{font-size:150px;opacity:.7}
+#finfo{margin-top:26px;font-size:30px;letter-spacing:3px;opacity:.9}
+#fpens{margin-top:12px;font-size:36px;font-weight:700;letter-spacing:3px;color:#fde047}
 #goal{position:absolute;left:0;right:0;text-align:center;opacity:0;transform:scale(.7);transition:all .35s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
 #goal.show{opacity:1;transform:scale(1)}
 #goal span{display:inline-block;padding:8px 34px;font-size:42px;font-weight:800;letter-spacing:2px;color:#fff;text-transform:uppercase;border-radius:6px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
@@ -48,7 +62,16 @@ html,body{margin:0;padding:0;background:transparent;overflow:hidden}
     <div id="pens"><div class="pg" id="pg_h"></div><div class="pg" id="pg_a"></div></div>
   </div>
   <div id="goal"><span></span></div>
-</div></div>
+</div>
+<div id="final"><div id="fcard">
+  <div id="flabel"></div>
+  <div id="frow">
+    <div class="fteam" id="fh"><img class="flogo"><div class="fph"></div><div class="fname"></div><i class="fbar"></i></div>
+    <div id="fscore"><span id="fsh">0</span><span class="fdash">-</span><span id="fsa">0</span></div>
+    <div class="fteam" id="fa"><img class="flogo"><div class="fph"></div><div class="fname"></div><i class="fbar"></i></div>
+  </div>
+  <div id="finfo"></div><div id="fpens"></div>
+</div></div></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="firebase-config.js"></script>
@@ -60,7 +83,7 @@ function rgba(hex, a) {
   const n = parseInt(h, 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`;
 }
 function grad(a, b, d) { return `linear-gradient(${{ v: '180deg', h: '90deg', d: '135deg' }[d] || '180deg'},${a},${b})`; }
-function fit() { $('stage').style.transform = `scale(${Math.min(innerWidth / 1920, innerHeight / 1080)})`; }
+function fit() { const k = innerWidth / 1920, s = $('stage'); s.style.transform = `scale(${k})`; s.style.height = (innerHeight / k) + 'px'; } // ajusta al ancho; el alto se adapta (16:9, 3:2, etc.)
 addEventListener('resize', fit); fit();
 
 const OK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>';
@@ -102,7 +125,8 @@ function render(d) {
   pos.style.transform = tx + `scale(${st.scale / 100})`;
   goal.style.top = v === 'top' ? '100%' : 'auto'; goal.style.bottom = v === 'bottom' ? '100%' : 'auto';
   goal.style.margin = v === 'top' ? '10px 0 0' : '0 0 10px';
-  stack.className = (sc.visible ? '' : 'off ') + v;
+  const fin = !!(sc.final && sc.final.show);
+  stack.className = (sc.visible && !fin ? '' : 'off ') + v;
   stack.style.fontFamily = `'${st.fontCustom || st.font}', Impact, Arial, sans-serif`;
   goal.style.fontFamily = stack.style.fontFamily; // el aviso de GOL usa la misma letra del marcador
   if (st.widthAuto === false) { stack.style.width = st.widthPx + 'px'; $('bar').style.alignSelf = 'stretch'; }
@@ -129,13 +153,42 @@ function render(d) {
   const pe = sc.pens;
   if (pe && pe.show) { $('pens').style.display = 'flex'; fillPens('pg_h', pe.home || [], sc.home.color); fillPens('pg_a', pe.away || [], sc.away.color); }
   else $('pens').style.display = 'none';
-  if (prev && st.goalFlash && sc.visible && !(pe && pe.show)) {
+  if (prev && st.goalFlash && sc.visible && !fin && !(pe && pe.show)) {
     if (sc.home.score > prev.h) flash(sc.home);
     else if (sc.away.score > prev.a) flash(sc.away);
   }
   prev = { h: sc.home.score, a: sc.away.score };
+  renderFinal(sc, st, fin);
   fitNames();
 }
+// Resultado final: tarjeta grande al centro con escudos, nombres y goles
+function renderFinal(sc, st, fin) {
+  const f = $('final'), card = $('fcard');
+  f.classList.toggle('show', fin);
+  f.style.fontFamily = stackFont(st);
+  card.style.background = rgba(st.finalBg || '#000000', (st.finalBgOpacity == null ? 65 : st.finalBgOpacity) / 100);
+  card.style.transform = `scale(${(st.finalScale || 100) / 100})`;
+  const lb = $('flabel'); lb.textContent = (sc.final && sc.final.label) || 'RESULTADO FINAL';
+  lb.style.background = grad(st.infoBg, st.infoBg2, 'h'); lb.style.color = st.infoColor;
+  [['fh', sc.home], ['fa', sc.away]].forEach(([id, t]) => {
+    const el = $(id), img = el.querySelector('.flogo'), ph = el.querySelector('.fph');
+    el.querySelector('.fname').textContent = t.name;
+    el.querySelector('.fbar').style.background = t.color;
+    if (t.logo) { img.src = t.logo; img.style.display = 'block'; ph.style.display = 'none'; }
+    else { img.style.display = 'none'; ph.style.display = 'flex'; ph.style.background = t.color; ph.textContent = t.short; }
+  });
+  $('fsh').textContent = sc.home.score; $('fsa').textContent = sc.away.score;
+  $('finfo').textContent = [sc.title, sc.venue].filter(Boolean).join('   •   ');
+  $('finfo').style.display = $('finfo').textContent ? 'block' : 'none';
+  const ph = (sc.pens.home || []).filter(Boolean).length, pa = (sc.pens.away || []).filter(Boolean).length;
+  const hasPens = (sc.pens.home || []).length + (sc.pens.away || []).length > 0;
+  $('fpens').textContent = hasPens ? `PENALES  ${ph} - ${pa}` : ''; $('fpens').style.display = hasPens ? 'block' : 'none';
+  document.querySelectorAll('.fname').forEach(el => {
+    let s = 58; el.style.fontSize = s + 'px';
+    while (el.scrollWidth > el.clientWidth + 1 && s > 14) { s--; el.style.fontSize = s + 'px'; }
+  });
+}
+function stackFont(st) { return `'${st.fontCustom || st.font}', Impact, Arial, sans-serif`; }
 // Con ancho fijo, reduce la letra del nombre solo si no cabe
 function fitNames() {
   document.querySelectorAll('.nm').forEach(el => {

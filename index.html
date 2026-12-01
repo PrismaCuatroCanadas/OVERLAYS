@@ -174,6 +174,11 @@ const html = `
 </div>
 <div id="pS" style="display:none">
   <button class="live" id="btnS">MOSTRAR MARCADOR</button>
+  <button class="live" id="btnF" style="margin-top:8px">MOSTRAR RESULTADO FINAL</button>
+  <div class="card"><h3>Resultado final (grande, al centro)</h3>
+    <div class="hint">Oculta el marcador y muestra escudos, nombres y goles en grande. Al ocultarlo, vuelve el marcador si estaba al aire.</div>
+    ${flds([{ p: 'score.final.label', l: 'Texto superior', t: 'text' }, { p: Sy + 'finalBg', l: 'Color de fondo', t: 'color' }, { p: Sy + 'finalBgOpacity', l: 'Transparencia del fondo (% opaco)', t: 'range', min: 0, max: 100 }, { p: Sy + 'finalScale', l: 'Tamaño %', t: 'range', min: 40, max: 160 }])}
+  </div>
   <div class="card"><h3>Cronómetro y periodo</h3>
     <div class="row"><div id="clk">00:00</div>
       <button class="pri sm" data-clk="start">▶ Iniciar</button><button class="sm" data-clk="pause">⏸ Pausar</button>
@@ -230,6 +235,9 @@ function refresh() {
   $('btnH').classList.toggle('on', S.headline.visible);
   $('btnS').textContent = S.score.visible ? 'OCULTAR MARCADOR (está al aire)' : 'MOSTRAR MARCADOR';
   $('btnS').classList.toggle('on', S.score.visible);
+  const fo = !!(S.score.final && S.score.final.show);
+  $('btnF').textContent = fo ? 'OCULTAR RESULTADO FINAL (está al aire)' : 'MOSTRAR RESULTADO FINAL';
+  $('btnF').classList.toggle('on', fo);
   ['home', 'away'].forEach(sd => {
     $('sc_' + sd).textContent = S.score[sd].score;
     const t = $('th_' + sd); t.src = S.score[sd].logo || 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
@@ -271,6 +279,7 @@ function build() {
   });
   $('btnH').onclick = () => { S.headline.visible = !S.headline.visible; push('headline'); refresh(); };
   $('btnS').onclick = () => { S.score.visible = !S.score.visible; push('score'); refresh(); };
+  $('btnF').onclick = () => { S.score.final = S.score.final || { label: 'RESULTADO FINAL' }; S.score.final.show = !S.score.final.show; push('score'); refresh(); };
   $('updH').onclick = () => { if (document.activeElement) document.activeElement.blur(); push('headline'); };
   $('savePre').onclick = () => { if (!S.headline.title) return; S.presets.push({ title: S.headline.title, subtitle: S.headline.subtitle }); push('presets'); refresh(); };
   document.querySelectorAll('[data-inc]').forEach(b => b.onclick = () => { const t = S.score[b.dataset.inc]; t.score = Math.max(0, t.score + +b.dataset.d); push('score'); refresh(); });
