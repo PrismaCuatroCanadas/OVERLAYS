@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Overlay en vivo (titular + marcador)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;padding:0;background:transparent;overflow:hidden}
+#frame{position:absolute;left:0;top:0;transform-origin:0 0}
+#frame iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0;background:transparent}
+</style></head>
+<body>
+<!-- Un solo enlace para Prism: carga el titular y el marcador juntos. Cada uno se prende/apaga desde el panel. -->
+<div id="frame"><iframe id="fh" src="titular.html" allowtransparency="true"></iframe><iframe id="fs" src="marcador.html" allowtransparency="true"></iframe></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="backend.js"></script>
+<script>
+// Tamaño de salida: por defecto 1080 x 720. Se cambia desde el panel ("auto" = usa el tamaño del widget tal cual).
+let size = '1080x720';
+function fit() {
+  let W, H, S = 1, l = 0, t = 0;
+  if (size === 'auto') { W = innerWidth; H = innerHeight; }
+  else {
+    [W, H] = size.split('x').map(Number);
+    S = Math.min(innerWidth / W, innerHeight / H);
+    l = (innerWidth - W * S) / 2; t = (innerHeight - H * S) / 2;
+  }
+  const f = document.getElementById('frame');
+  f.style.width = W + 'px'; f.style.height = H + 'px';
+  f.style.transform = `translate(${l}px,${t}px) scale(${S})`;
+}
+addEventListener('resize', fit); fit();
+OV.watch('output', v => { size = (v && v.size) || '1080x720'; fit(); });
+</script></body></html>

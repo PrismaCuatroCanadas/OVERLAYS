@@ -17,12 +17,16 @@ button.pri{background:#2563eb}button.pri:hover{background:#1d4ed8}
 button.live{background:#16a34a;font-weight:700;font-size:16px;padding:12px;width:100%}
 button.live.on{background:#dc2626}
 button.sm{padding:4px 9px}
-.wrap{display:grid;grid-template-columns:440px 1fr;height:calc(100vh - 54px)}
+.wrap{display:grid;grid-template-columns:440px 1fr;height:calc(100vh - 54px - 76px)}
 .left{overflow:auto;padding:12px 14px;border-right:1px solid #262b36}
 .right{padding:14px;overflow:auto}
-.tabs{display:flex;gap:6px;margin-bottom:12px}
-.tabs button{flex:1;padding:10px;background:#1b2030}
-.tabs button.act{background:#2563eb}
+.modebar{display:flex;gap:10px;padding:10px 14px;background:#11141b;border-bottom:1px solid #262b36;position:sticky;top:0;z-index:20}
+.mode{flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;min-height:56px;background:#1b2030;border:2px solid #2b3345;border-radius:12px;font-size:19px;font-weight:800;letter-spacing:1px}
+.mode.act{background:#1d4ed8;border-color:#93c5fd}
+.mode .mt{flex:1;text-align:left}
+.ms{font-size:12px;font-weight:800;letter-spacing:.5px;padding:7px 12px;border-radius:999px;background:#374151;color:#d1d5db;white-space:nowrap}
+.ms.on{background:#dc2626;color:#fff;animation:msp 1.4s ease-in-out infinite}
+@keyframes msp{50%{opacity:.7}}
 .fld{display:block;margin:7px 0}.fld>span{display:block;font-size:12px;color:#9ca3af;margin-bottom:3px}
 .fld input[type=text],.fld input[type=number],.fld select{width:100%;padding:7px 9px;border-radius:7px;border:1px solid #2b3140;background:#0f1115;color:#e5e7eb;font:inherit}
 .fld input[type=range]{width:100%}.fld input[type=color]{width:100%;height:32px;padding:0;border:1px solid #2b3140;border-radius:7px;background:#0f1115}
@@ -43,7 +47,7 @@ summary{cursor:pointer;font-weight:600;padding:6px 0}
 #pvbox iframe{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:0 0;background:transparent}
 .hint{color:#9ca3af;font-size:12px;margin:6px 0}
 @media(max-width:1000px){.wrap{grid-template-columns:1fr;height:auto}.left{border-right:0;overflow:visible}.right{order:-1;padding:8px 14px 0}
- button.live{position:sticky;top:0;z-index:5;box-shadow:0 4px 12px #000a}.links{margin-left:0;width:100%}.lk{width:100%;justify-content:space-between}.lk code{overflow:hidden;text-overflow:ellipsis}
+ button.live{position:sticky;top:78px;z-index:5;box-shadow:0 4px 12px #000a}.mode{font-size:15px;padding:8px 10px;min-height:52px}.ms{font-size:11px;padding:6px 8px}.links{margin-left:0;width:100%}.lk{width:100%;justify-content:space-between}.lk code{overflow:hidden;text-overflow:ellipsis}
  button,.fld input,.fld select{min-height:40px}.hint#pvInfo{display:none}}
 </style></head>
 <body>
@@ -57,14 +61,19 @@ summary{cursor:pointer;font-weight:600;padding:6px 0}
   <h1><span id="dot"></span> Overlays en Vivo</h1>
   <div class="links" id="links"></div>
 </header>
+<div class="modebar">
+  <button class="mode act" id="tabH"><span class="mt">📰 TITULAR</span><span class="ms" id="stH" title="Toca para poner al aire o quitar">APAGADO</span></button>
+  <button class="mode" id="tabS"><span class="mt">⚽ MARCADOR</span><span class="ms" id="stS" title="Toca para poner al aire o quitar">APAGADO</span></button>
+</div>
 <div class="wrap">
   <div class="left">
-    <div class="tabs"><button id="tabH" class="act">📰 Titular</button><button id="tabS">⚽ Marcador</button></div>
     <div id="app"></div>
   </div>
   <div class="right">
     <div class="hint">Vista previa (fondo cuadriculado = transparente). Es exactamente lo que verá Prism.</div>
-    <div id="pvbox"><iframe id="pvH" src="titular.html"></iframe><iframe id="pvS" src="marcador.html" style="display:none"></iframe></div>
+    <div class="row" style="margin:0 0 8px"><b style="font-size:13px">Tamaño de salida:</b>
+      <select id="outsel" style="padding:7px;border-radius:7px;background:#0f1115;color:#e5e7eb;border:1px solid #2b3140"><option value="1080x720">1080 x 720 (recomendado)</option><option value="1280x720">1280 x 720</option><option value="1920x1080">1920 x 1080</option><option value="auto">Automático (tamaño del widget)</option></select></div>
+    <div id="pvbox"><iframe id="pv" src="overlay.html"></iframe></div>
     <div class="hint" id="pvInfo"></div>
   </div>
 </div>
@@ -250,6 +259,7 @@ const dot = ok => document.getElementById('dot').className = ok ? 'ok' : '';
 const $ = id => document.getElementById(id);
 
 function refresh() {
+  [['H', S.headline.visible], ['S', S.score.visible]].forEach(([k, v]) => { const e = $('st' + k); e.textContent = v ? '● AL AIRE' : 'APAGADO'; e.classList.toggle('on', !!v); });
   { const cs = (S.headline.design || 'cs') === 'cs'; $('dCS').style.display = cs ? '' : 'none'; $('dCL').style.display = cs ? 'none' : ''; }
   document.querySelectorAll('[data-p]').forEach(el => {
     const v = get(el.dataset.p);
@@ -307,6 +317,8 @@ function build() {
   });
   $('btnH').onclick = () => { S.headline.visible = !S.headline.visible; push('headline'); refresh(); };
   $('btnS').onclick = () => { S.score.visible = !S.score.visible; push('score'); refresh(); };
+  $('stH').onclick = e => { e.stopPropagation(); S.headline.visible = !S.headline.visible; push('headline'); refresh(); };
+  $('stS').onclick = e => { e.stopPropagation(); S.score.visible = !S.score.visible; push('score'); refresh(); };
   $('btnF').onclick = () => { S.score.final = S.score.final || { label: 'RESULTADO FINAL' }; S.score.final.show = !S.score.final.show; push('score'); refresh(); };
   $('updH').onclick = () => { if (document.activeElement) document.activeElement.blur(); push('headline'); };
   $('savePre').onclick = () => { if (!S.headline.title) return; S.presets.push({ title: S.headline.title, subtitle: S.headline.subtitle }); push('presets'); refresh(); };
@@ -356,18 +368,23 @@ function setTab(t) {
   tab = t;
   $('pH').style.display = t === 'H' ? '' : 'none'; $('pS').style.display = t === 'S' ? '' : 'none';
   $('tabH').classList.toggle('act', t === 'H'); $('tabS').classList.toggle('act', t === 'S');
-  $('pvH').style.display = t === 'H' ? '' : 'none'; $('pvS').style.display = t === 'S' ? '' : 'none';
 }
 $('tabH').onclick = () => setTab('H'); $('tabS').onclick = () => setTab('S');
 
+let outSize = '1080x720';
 function fitPreview() {
-  const k = $('pvbox').clientWidth / 1920;
-  ['pvH', 'pvS'].forEach(id => $(id).style.transform = `scale(${k})`);
+  const [W, H] = outSize === 'auto' ? [1920, 1080] : outSize.split('x').map(Number);
+  const box = $('pvbox'), f = $('pv');
+  box.style.aspectRatio = W + ' / ' + H;
+  f.style.width = W + 'px'; f.style.height = H + 'px';
+  f.style.transform = `scale(${box.clientWidth / W})`;
 }
+OV.watch('output', v => { outSize = (v && v.size) || '1080x720'; $('outsel').value = outSize; fitPreview(); });
+$('outsel').onchange = () => { outSize = $('outsel').value; fitPreview(); OV.setOutput(outSize).catch(() => showLogin('Inicia sesión para poder cambiar cosas')); };
 addEventListener('resize', fitPreview); fitPreview();
 
 function links(ips) {
-  const items = [['Titular', new URL('titular.html', location.href).href], ['Marcador', new URL('marcador.html', location.href).href]];
+  const items = [['Enlace para Prism (titular + marcador)', new URL('overlay.html', location.href).href]];
   const box = $('links'); box.innerHTML = '';
   items.forEach(([n, u]) => {
     const d = document.createElement('div'); d.className = 'lk';
@@ -376,7 +393,7 @@ function links(ips) {
     b.onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => { b.textContent = '¡Copiado!'; setTimeout(() => b.textContent = 'Copiar', 1200); }).catch(() => prompt('Copia este enlace:', u)); };
     d.append(b); box.append(d);
   });
-  $('pvInfo').textContent = 'Pega estos enlaces en Prism como Web Page (1920 x 1080). Funcionan desde cualquier celular con internet.';
+  $('pvInfo').textContent = 'En Prism: Widget → Web Page → pega el enlace, ancho 1080 y alto 720. Un solo enlace sirve para titular y marcador: préndelos o apágalos aquí con los botones grandes de arriba.';
 }
 links([]);
 

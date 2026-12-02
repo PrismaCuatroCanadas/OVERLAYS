@@ -85,12 +85,17 @@
     last = compose();
     listeners.forEach(f => { try { f(JSON.parse(JSON.stringify(last))); } catch (e) { console.error(e); } });
   }
-  db.ref('.info/serverTimeOffset').on('value', s => { offset = s.val() || 0; });
-  NODES.forEach(n => R(n).on('value', s => {
-    raw[n] = s.val(); got[n] = true;
-    if (!ready && NODES.every(x => got[x])) ready = true;
-    emit();
-  }, err => console.error('Firebase:', err)));
+  // solo se conecta a los datos cuando alguien los pide (así overlay.html no descarga todo dos veces)
+  let started = false;
+  function start() {
+    if (started) return; started = true;
+    db.ref('.info/serverTimeOffset').on('value', s => { offset = s.val() || 0; });
+    NODES.forEach(n => R(n).on('value', s => {
+      raw[n] = s.val(); got[n] = true;
+      if (!ready && NODES.every(x => got[x])) ready = true;
+      emit();
+    }, err => console.error('Firebase:', err)));
+  }
 
   const isEmpty = () => !raw.headline && !raw.score;
 
@@ -136,10 +141,12 @@
   window.OV = {
     defaults, merge,
     now: () => Date.now() + offset,
-    subscribe(f) { listeners.push(f); if (ready) f(JSON.parse(JSON.stringify(last || compose()))); },
+    subscribe(f) { start(); listeners.push(f); if (ready) f(JSON.parse(JSON.stringify(last || compose()))); },
     isEmpty, isReady: () => ready,
     onConnection(f) { db.ref('.info/connected').on('value', s => f(!!s.val())); },
     save, clockAction, resetDefaults, importState,
+    watch(path, f) { R(path).on('value', s => f(s.val())); },
+    setOutput: size => R('output').set({ size }),
     // sesión (solo el panel)
     onAuth(f) { firebase.auth().onAuthStateChanged(f); },
     login: (email, pw) => firebase.auth().signInWithEmailAndPassword(email, pw),
