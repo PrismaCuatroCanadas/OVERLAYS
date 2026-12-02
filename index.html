@@ -113,6 +113,31 @@ const headlineStyle = [
   { p: H + 'uppercase', l: 'Todo en MAYÚSCULAS', t: 'check' },
   { p: H + 'anim', l: 'Animación de entrada', t: 'select', o: [['slide', 'Deslizar'], ['fade', 'Aparecer'], ['rise', 'Subir']] },
 ];
+const Cc = 'headline.cs.';
+const csStyle = [
+  { p: Cc + 'font', l: 'Tipo de letra', t: 'select', o: FONTS },
+  { p: Cc + 'fontCustom', l: 'Otra fuente instalada (opcional)', t: 'text' },
+  { p: Cc + 'titleSize', l: 'Tamaño del titular (se achica solo si no cabe)', t: 'range', min: 30, max: 130 },
+  { p: Cc + 'titleColor', l: 'Color del titular', t: 'color' },
+  { p: Cc + 'uppercase', l: 'Titular en MAYÚSCULAS', t: 'check' },
+  { p: Cc + 'subSize', l: 'Tamaño del subtítulo', t: 'range', min: 16, max: 80 },
+  { p: Cc + 'subColor', l: 'Color del subtítulo', t: 'color' },
+  { p: Cc + 'tagBg', l: 'EN VIVO: color de fondo', t: 'color' },
+  { p: Cc + 'tagColor', l: 'EN VIVO: color del texto', t: 'color' },
+  { p: Cc + 'dotColor', l: 'EN VIVO: punto parpadeante', t: 'color' },
+  { p: Cc + 'clockBg', l: 'Hora: color de fondo', t: 'color' },
+  { p: Cc + 'clockColor', l: 'Hora: color del texto', t: 'color' },
+  { p: Cc + 'tagPos', l: 'Dónde va la etiqueta y la hora', t: 'select', o: [['edge', 'Sobre la pleca, pegado a la izquierda'], ['text', 'Sobre la pleca, junto al texto'], ['screen', 'Cuadrito arriba a la izquierda de la pantalla']] },
+  { p: Cc + 'tagMargin', l: 'Cuadrito: margen al borde (px)', t: 'range', min: 0, max: 300 },
+  { p: Cc + 'bottom', l: 'Altura desde abajo (px)', t: 'range', min: 0, max: 600 },
+  { p: Cc + 'width', l: 'Largo (ancho) de la pleca (px)', t: 'range', min: 1100, max: 1920, step: 10 },
+  { p: Cc + 'align', l: 'Posición horizontal (si la acortas)', t: 'select', o: [['left', 'Izquierda'], ['center', 'Centro'], ['right', 'Derecha']] },
+  { p: Cc + 'side', l: 'Margen lateral (px, si la acortas)', t: 'range', min: 0, max: 400 },
+  { p: Cc + 'anim', l: 'Animación de entrada', t: 'select', o: [['rise', 'Subir'], ['slide', 'Deslizar'], ['fade', 'Aparecer']] },
+  { p: Cc + 'animSec', l: 'Duración de entrada y salida (segundos)', t: 'range', min: 0.4, max: 4, step: 0.1 },
+  { p: Cc + 'shine', l: 'Brillo que recorre la pleca', t: 'check' },
+  { p: Cc + 'shineSec', l: 'Brillo: cada cuántos segundos', t: 'range', min: 2, max: 15 },
+];
 const Sy = 'score.style.';
 const scoreStyle = [
   { p: Sy + 'font', l: 'Tipo de letra', t: 'select', o: FONTS },
@@ -158,6 +183,7 @@ const team = (side, label) => `
 const html = `
 <div id="pH">
   <button class="live" id="btnH">MOSTRAR TITULAR</button>
+  <div class="card"><h3>Diseño</h3>${fld({ p: 'headline.design', l: 'Diseño del titular', t: 'select', o: [['cs', 'Capital Soyera (barra completa)'], ['classic', 'Clásico']] })}</div>
   <div class="card"><h3>Texto</h3>
     ${flds([{ p: 'headline.tag', l: 'Etiqueta (ej. EN VIVO, ÚLTIMA HORA)', t: 'text' }, { p: 'headline.tagVisible', l: 'Mostrar etiqueta', t: 'check' }, { p: 'headline.tagDot', l: 'Punto parpadeante en la etiqueta', t: 'check' }, { p: 'headline.showTime', l: 'Mostrar hora actual junto a la etiqueta', t: 'check' }, { p: 'headline.timeFmt', l: 'Formato de hora', t: 'select', o: [['24', '24 horas (18:30)'], ['12', '12 horas (6:30 PM)']] }, { p: 'headline.title', l: 'Titular', t: 'text' }, { p: 'headline.subtitle', l: 'Subtítulo (déjalo vacío y su fondo desaparece)', t: 'text' }])}
     <div class="hint">El texto se envía al presionar Enter, al salir del campo o con el botón.</div>
@@ -170,7 +196,8 @@ const html = `
     ${flds([{ p: 'headline.logoVisible', l: 'Mostrar logo', t: 'check' }, { p: 'headline.logoSide', l: 'Esquina', t: 'select', o: [['tl', 'Arriba izquierda'], ['tr', 'Arriba derecha'], ['bl', 'Abajo izquierda'], ['br', 'Abajo derecha']] }, { p: 'headline.logoSize', l: 'Ancho del logo (px)', t: 'range', min: 40, max: 1920, step: 10 }, { p: 'headline.logoMargin', l: 'Margen al borde (px)', t: 'range', min: 0, max: 300 }, { p: 'headline.logoAnim', l: 'Animación del logo', t: 'select', o: [['none', 'Sin animación'], ['pulse', 'Latido'], ['float', 'Flotar'], ['glow', 'Brillo']] }])}
   </div>
   <div class="card"><h3>Titulares guardados</h3><div class="hint">Clic = poner al aire ese titular.</div><div id="presets"></div></div>
-  <details open><summary>🎨 Estilo del titular</summary><button class="sm" data-reset="headline">↺ Restaurar diseño por defecto</button>${flds(headlineStyle)}</details>
+  <details open id="dCS"><summary>🎨 Estilo Capital Soyera</summary><div class="hint">El logo CS y la franja de abajo son fijos. Tu logo extra va en la esquina (tarjeta Logo).</div><button class="sm" data-reset="headline">↺ Restaurar diseño por defecto</button>${flds(csStyle)}</details>
+  <details open id="dCL"><summary>🎨 Estilo del titular (clásico)</summary><button class="sm" data-reset="headline">↺ Restaurar diseño por defecto</button>${flds(headlineStyle)}</details>
 </div>
 <div id="pS" style="display:none">
   <button class="live" id="btnS">MOSTRAR MARCADOR</button>
@@ -223,6 +250,7 @@ const dot = ok => document.getElementById('dot').className = ok ? 'ok' : '';
 const $ = id => document.getElementById(id);
 
 function refresh() {
+  { const cs = (S.headline.design || 'cs') === 'cs'; $('dCS').style.display = cs ? '' : 'none'; $('dCL').style.display = cs ? 'none' : ''; }
   document.querySelectorAll('[data-p]').forEach(el => {
     const v = get(el.dataset.p);
     const isText = el.type === 'text';

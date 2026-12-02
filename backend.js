@@ -9,6 +9,17 @@
       visible: false, tagVisible: true, tag: 'EN VIVO', tagDot: true, showTime: true, timeFmt: '24',
       title: 'TITULAR DE ÚLTIMA HORA', subtitle: 'Subtítulo o detalle de la noticia',
       logo: '', logoVisible: true, logoSide: 'tr', logoSize: 160, logoMargin: 30, logoAnim: 'none',
+      design: 'cs',
+      cs: {
+        font: 'Oswald', fontCustom: '', titleSize: 72, titleColor: '#111111', uppercase: true,
+        subSize: 34, subColor: '#5a5a5a',
+        tagBg: '#dc2626', tagColor: '#ffffff', dotColor: '#ffffff',
+        clockBg: '#1f1f1f', clockColor: '#ffffff',
+        bottom: 40, anim: 'rise', animSec: 1.4,
+        width: 1920, align: 'left', side: 0,
+        tagPos: 'edge', tagMargin: 40,
+        shine: true, shineSec: 5
+      },
       style: {
         font: 'Oswald', fontCustom: '', titleSize: 64, subSize: 34,
         titleColor: '#ffffff', subColor: '#111111',
@@ -107,7 +118,7 @@
   function resetDefaults(section) {
     const d = defaults(), s = clean((last || compose()));
     if (section === 'headline') {
-      s.headline.style = d.headline.style;
+      s.headline.style = d.headline.style; s.headline.cs = d.headline.cs;
       ['tagDot', 'showTime', 'timeFmt', 'logoVisible', 'logoSide', 'logoSize', 'logoMargin', 'logoAnim'].forEach(k => { s.headline[k] = d.headline[k]; });
       return save('headline', s.headline);
     }
