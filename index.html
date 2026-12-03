@@ -46,8 +46,18 @@ summary{cursor:pointer;font-weight:600;padding:6px 0}
  background:conic-gradient(#2a2f3a 25%,#1f232c 0 50%,#2a2f3a 0 75%,#1f232c 0) 0 0/28px 28px}
 #pvbox iframe{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:0 0;background:transparent}
 .hint{color:#9ca3af;font-size:12px;margin:6px 0}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.pad button{font-size:20px;padding:8px}
+.item{display:flex;align-items:center;gap:8px;background:#0f1115;border:1px solid #2b3140;border-radius:8px;padding:6px;margin:6px 0}
+.item .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.item small{display:block;color:#9ca3af;font-weight:400;overflow:hidden;text-overflow:ellipsis}
+.item img,.item i{width:34px;height:34px;object-fit:contain;flex:none;border-radius:50%}.item img{border-radius:4px}
+.item .acts{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.inp{width:100%;padding:8px 9px;border-radius:7px;border:1px solid #2b3140;background:#0f1115;color:#e5e7eb;font:inherit;margin:4px 0}
 @media(max-width:1000px){.wrap{grid-template-columns:1fr;height:auto}.left{border-right:0;overflow:visible}.right{order:-1;padding:8px 14px 0}
- button.live{position:sticky;top:78px;z-index:5;box-shadow:0 4px 12px #000a}.mode{flex-direction:column;justify-content:center;gap:5px;font-size:16px;padding:8px 6px;min-height:68px}.mode .mt{flex:none;text-align:center}.ms{font-size:12px;padding:6px 10px}input,select,textarea{font-size:16px!important}.links{margin-left:0;width:100%}.lk{width:100%;justify-content:space-between}.lk code{overflow:hidden;text-overflow:ellipsis}
+ .wrap{display:flex;flex-direction:column}.right{position:sticky;flex:none;top:var(--mbh,70px);z-index:15;overflow:visible;padding:6px 14px;background:#0f1115;border-bottom:1px solid #262b36;box-shadow:0 6px 12px #0008}.right>.hint{display:none}#pvbox{margin:0 auto;border-radius:8px}
+ .modebar{padding:6px 10px;gap:8px}.mode{flex-direction:column;justify-content:center;gap:2px;font-size:14px;padding:3px 4px 5px;min-height:58px}.mode .mt{flex:none;align-self:stretch;text-align:center;padding:5px 0 3px}.ms{font-size:11px;padding:4px 10px}
+ body.typing .modebar{display:none}body.typing .right{top:0}
+ input,select{scroll-margin-top:calc(var(--mbh,70px) + 35vh)}body.typing input{scroll-margin-top:35vh}input,select,textarea{font-size:16px!important}.links{margin-left:0;width:100%}.lk{width:100%;justify-content:space-between}.lk code{overflow:hidden;text-overflow:ellipsis}
  button,.fld input,.fld select{min-height:40px}.hint#pvInfo{display:none}}
 </style></head>
 <body>
@@ -71,7 +81,7 @@ summary{cursor:pointer;font-weight:600;padding:6px 0}
   </div>
   <div class="right">
     <div class="hint">Vista previa (fondo cuadriculado = transparente). Es exactamente lo que verá Prism.</div>
-    <div class="row" style="margin:0 0 8px"><b style="font-size:13px">Tamaño de salida:</b>
+    <div class="row" id="outrow" style="margin:0 0 8px"><b style="font-size:13px">Tamaño de salida:</b>
       <select id="outsel" style="padding:7px;border-radius:7px;background:#0f1115;color:#e5e7eb;border:1px solid #2b3140"><option value="1080x720">1080 x 720 (recomendado)</option><option value="1280x720">1280 x 720</option><option value="1920x1080">1920 x 1080</option><option value="auto">Automático (tamaño del widget)</option></select></div>
     <div id="pvbox"><iframe id="pv" src="overlay.html"></iframe></div>
     <div class="hint" id="pvInfo"></div>
@@ -81,7 +91,7 @@ summary{cursor:pointer;font-weight:600;padding:6px 0}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="firebase-config.js"></script>
-<script src="backend.js"></script>
+<script src="backend.js?v=2"></script>
 <script>
 const FONTS = ['Oswald','Anton','Bebas Neue','Roboto Condensed','Montserrat','Poppins','Archivo Black','Impact','Arial','Verdana','Georgia','Courier New'].map(f => [f, f]);
 const fld = s => {
@@ -109,11 +119,11 @@ const headlineStyle = [
   { p: H + 'bg', l: 'Color de fondo', t: 'color' },
   { p: H + 'bgOpacity', l: 'Opacidad del fondo %', t: 'range', min: 0, max: 100 },
   { p: H + 'accent', l: 'Color de la barra lateral', t: 'color' },
-  { p: H + 'tagBg', l: 'Fondo de la etiqueta', t: 'color' },
-  { p: H + 'tagColor', l: 'Texto de la etiqueta', t: 'color' },
+  { p: H + 'tagBg', l: 'Fondo del lugar', t: 'color' },
+  { p: H + 'tagColor', l: 'Texto del lugar', t: 'color' },
   { p: H + 'dotColor', l: 'Color del punto parpadeante', t: 'color' },
-  { p: H + 'clockBg', l: 'Fondo de la hora actual', t: 'color' },
-  { p: H + 'clockColor', l: 'Texto de la hora actual', t: 'color' },
+  { p: H + 'clockBg', l: 'Fondo de EN VIVO + hora', t: 'color' },
+  { p: H + 'clockColor', l: 'Texto de EN VIVO + hora', t: 'color' },
   { p: H + 'align', l: 'Posición horizontal', t: 'select', o: [['left', 'Izquierda'], ['center', 'Centro'], ['right', 'Derecha']] },
   { p: H + 'bottom', l: 'Altura desde abajo (px)', t: 'range', min: 0, max: 900 },
   { p: H + 'side', l: 'Margen lateral (px)', t: 'range', min: 0, max: 400 },
@@ -131,12 +141,12 @@ const csStyle = [
   { p: Cc + 'uppercase', l: 'Titular en MAYÚSCULAS', t: 'check' },
   { p: Cc + 'subSize', l: 'Tamaño del subtítulo', t: 'range', min: 16, max: 80 },
   { p: Cc + 'subColor', l: 'Color del subtítulo', t: 'color' },
-  { p: Cc + 'tagBg', l: 'EN VIVO: color de fondo', t: 'color' },
-  { p: Cc + 'tagColor', l: 'EN VIVO: color del texto', t: 'color' },
-  { p: Cc + 'dotColor', l: 'EN VIVO: punto parpadeante', t: 'color' },
-  { p: Cc + 'clockBg', l: 'Hora: color de fondo', t: 'color' },
-  { p: Cc + 'clockColor', l: 'Hora: color del texto', t: 'color' },
-  { p: Cc + 'tagPos', l: 'Dónde va la etiqueta y la hora', t: 'select', o: [['edge', 'Sobre la pleca, pegado a la izquierda'], ['text', 'Sobre la pleca, junto al texto'], ['screen', 'Cuadrito arriba a la izquierda de la pantalla']] },
+  { p: Cc + 'tagBg', l: 'Lugar: color de fondo', t: 'color' },
+  { p: Cc + 'tagColor', l: 'Lugar: color del texto', t: 'color' },
+  { p: Cc + 'clockBg', l: 'EN VIVO + hora: color de fondo', t: 'color' },
+  { p: Cc + 'clockColor', l: 'EN VIVO + hora: color del texto', t: 'color' },
+  { p: Cc + 'liveDot', l: 'Punto parpadeante', t: 'color' },
+  { p: Cc + 'tagPos', l: 'Dónde van el lugar y EN VIVO + hora', t: 'select', o: [['edge', 'Sobre la pleca, pegado a la izquierda'], ['text', 'Sobre la pleca, junto al texto'], ['screen', 'Cuadrito arriba a la izquierda de la pantalla']] },
   { p: Cc + 'tagMargin', l: 'Cuadrito: margen al borde (px)', t: 'range', min: 0, max: 300 },
   { p: Cc + 'bottom', l: 'Altura desde abajo (px)', t: 'range', min: 0, max: 600 },
   { p: Cc + 'width', l: 'Largo (ancho) de la pleca (px)', t: 'range', min: 1100, max: 1920, step: 10 },
@@ -187,6 +197,7 @@ const team = (side, label) => `
     <div class="big" id="sc_${side}">0</div>
     <button class="pri" data-inc="${side}" data-d="1" style="font-size:20px;padding:6px 16px">+1 GOL</button>
   </div>
+  <div class="row" style="justify-content:center;margin-top:8px"><button class="sm" data-keep="${side}">💾 Guardar este equipo en la lista</button></div>
 </div>`;
 
 const html = `
@@ -194,7 +205,7 @@ const html = `
   <button class="live" id="btnH">MOSTRAR TITULAR</button>
   <div class="card"><h3>Diseño</h3>${fld({ p: 'headline.design', l: 'Diseño del titular', t: 'select', o: [['cs', 'Capital Soyera (barra completa)'], ['classic', 'Clásico']] })}</div>
   <div class="card"><h3>Texto</h3>
-    ${flds([{ p: 'headline.tag', l: 'Etiqueta (ej. EN VIVO, ÚLTIMA HORA)', t: 'text' }, { p: 'headline.tagVisible', l: 'Mostrar etiqueta', t: 'check' }, { p: 'headline.tagDot', l: 'Punto parpadeante en la etiqueta', t: 'check' }, { p: 'headline.showTime', l: 'Mostrar hora actual junto a la etiqueta', t: 'check' }, { p: 'headline.timeFmt', l: 'Formato de hora', t: 'select', o: [['24', '24 horas (18:30)'], ['12', '12 horas (6:30 PM)']] }, { p: 'headline.title', l: 'Titular', t: 'text' }, { p: 'headline.subtitle', l: 'Subtítulo (déjalo vacío y su fondo desaparece)', t: 'text' }])}
+    ${flds([{ p: 'headline.tag', l: 'Lugar / ubicación (ej. CUATRO CAÑADAS)', t: 'text' }, { p: 'headline.tagVisible', l: 'Mostrar lugar', t: 'check' }, { p: 'headline.liveVisible', l: 'Mostrar EN VIVO junto a la hora', t: 'check' }, { p: 'headline.liveText', l: 'Palabra junto a la hora', t: 'text' }, { p: 'headline.tagDot', l: 'Punto parpadeante junto a EN VIVO', t: 'check' }, { p: 'headline.showTime', l: 'Mostrar hora actual', t: 'check' }, { p: 'headline.timeFmt', l: 'Formato de hora', t: 'select', o: [['24', '24 horas (18:30)'], ['12', '12 horas (6:30 PM)']] }, { p: 'headline.title', l: 'Titular', t: 'text' }, { p: 'headline.subtitle', l: 'Subtítulo (déjalo vacío y su fondo desaparece)', t: 'text' }, { p: 'headline.textAnim', l: 'Animación al cambiar el texto', t: 'select', o: [['push', 'Empuje hacia arriba'], ['side', 'Empuje de lado'], ['blink', 'Pestañeo'], ['none', 'Sin animación']] }, { p: 'headline.tagScale', l: 'Tamaño de lugar, EN VIVO y hora %', t: 'range', min: 80, max: 220, step: 5 }])}
     <div class="hint">El texto se envía al presionar Enter, al salir del campo o con el botón.</div>
     <div class="row"><button class="pri" id="updH">Actualizar texto</button><button id="savePre">💾 Guardar en lista</button></div>
   </div>
@@ -202,7 +213,9 @@ const html = `
     <div class="hint">El logo es independiente del titular: puede quedarse fijo en pantalla aunque ocultes el titular. Para un marco de pantalla completa, sube un PNG transparente y pon el ancho en 1920 y el margen en 0.</div>
     <div class="row"><img class="thumb" id="th_hl" alt=""><input type="file" id="file_hl" accept="image/*" style="display:none">
       <button class="sm" onclick="document.getElementById('file_hl').click()">Subir logo</button><button class="sm" data-clear="hl">Quitar</button></div>
-    ${flds([{ p: 'headline.logoVisible', l: 'Mostrar logo', t: 'check' }, { p: 'headline.logoSide', l: 'Esquina', t: 'select', o: [['tl', 'Arriba izquierda'], ['tr', 'Arriba derecha'], ['bl', 'Abajo izquierda'], ['br', 'Abajo derecha']] }, { p: 'headline.logoSize', l: 'Ancho del logo (px)', t: 'range', min: 40, max: 1920, step: 10 }, { p: 'headline.logoMargin', l: 'Margen al borde (px)', t: 'range', min: 0, max: 300 }, { p: 'headline.logoAnim', l: 'Animación del logo', t: 'select', o: [['none', 'Sin animación'], ['pulse', 'Latido'], ['float', 'Flotar'], ['glow', 'Brillo']] }])}
+    ${flds([{ p: 'headline.logoVisible', l: 'Mostrar logo', t: 'check' }, { p: 'headline.logoSide', l: 'Esquina', t: 'select', o: [['tl', 'Arriba izquierda'], ['tr', 'Arriba derecha'], ['bl', 'Abajo izquierda'], ['br', 'Abajo derecha']] }, { p: 'headline.logoSize', l: 'Ancho del logo (px)', t: 'range', min: 40, max: 1920, step: 10 }, { p: 'headline.logoY', l: 'Mover: distancia desde arriba / abajo (px)', t: 'range', min: -400, max: 900 }, { p: 'headline.logoX', l: 'Mover: distancia desde el costado (px)', t: 'range', min: -400, max: 900 }, { p: 'headline.logoAnim', l: 'Animación del logo', t: 'select', o: [['none', 'Sin animación'], ['pulse', 'Latido'], ['float', 'Flotar'], ['glow', 'Brillo']] }])}
+    <div class="hint">Ajuste fino (cada toque mueve 5 px). Los valores negativos sirven para logos que traen espacio vacío alrededor.</div>
+    <div class="pad"><button data-mv="0,-5">↑</button><button data-mv="0,5">↓</button><button data-mv="-5,0">←</button><button data-mv="5,0">→</button></div>
   </div>
   <div class="card"><h3>Titulares guardados</h3><div class="hint">Clic = poner al aire ese titular.</div><div id="presets"></div></div>
   <details open id="dCS"><summary>🎨 Estilo Capital Soyera</summary><div class="hint">El logo CS y la franja de abajo son fijos. Tu logo extra va en la esquina (tarjeta Logo).</div><button class="sm" data-reset="headline">↺ Restaurar diseño por defecto</button>${flds(csStyle)}</details>
@@ -211,6 +224,23 @@ const html = `
 <div id="pS" style="display:none">
   <button class="live" id="btnS">MOSTRAR MARCADOR</button>
   <button class="live" id="btnF" style="margin-top:8px">MOSTRAR RESULTADO FINAL</button>
+  <details open><summary>📋 Partidos guardados</summary>
+    <div class="hint">Toca "Cargar" cuando toque jugar: pone los equipos y escudos, goles en 0 y cronómetro en 00:00. Para sacarlo al aire usa MOSTRAR MARCADOR.</div>
+    <div id="matches"></div>
+    <div class="grid2"><label class="fld"><span>Local</span><select id="mHome"></select></label><label class="fld"><span>Visitante</span><select id="mAway"></select></label></div>
+    <input class="inp" type="text" id="mTitle" placeholder="Torneo / competición (opcional)">
+    <input class="inp" type="text" id="mVenue" placeholder="Estadio / sede (opcional)">
+    <div class="row"><button class="pri" id="mAdd">＋ Agregar partido</button><button id="mCur">💾 Guardar el partido actual</button></div>
+  </details>
+  <details id="dTeams"><summary>🛡 Equipos guardados (nombre y escudo)</summary>
+    <div class="hint">Aquí preparas los equipos sin tocar el marcador que está al aire.</div>
+    <input class="inp" type="text" id="tName" placeholder="Nombre del equipo">
+    <input class="inp" type="text" id="tShort" placeholder="Abreviatura (3 letras)">
+    <div class="grid2"><label class="fld"><span>Color</span><input type="color" id="tColor" value="#1d4ed8"></label>
+      <div class="fld"><span>Escudo</span><div class="row"><img class="thumb" id="tThumb" alt=""><input type="file" id="tFile" accept="image/*" style="display:none"><button class="sm" id="tUp">Subir</button><button class="sm" id="tDel">Quitar</button></div></div></div>
+    <div class="row"><button class="pri" id="tSave">＋ Guardar equipo</button><button id="tCancel" style="display:none">Cancelar</button></div>
+    <div id="teams"></div>
+  </details>
   <div class="card"><h3>Resultado final (grande, al centro)</h3>
     <div class="hint">Oculta el marcador y muestra escudos, nombres y goles en grande. Al ocultarlo, vuelve el marcador si estaba al aire.</div>
     ${flds([{ p: 'score.final.label', l: 'Texto superior', t: 'text' }, { p: Sy + 'finalBg', l: 'Color de fondo', t: 'color' }, { p: Sy + 'finalBgOpacity', l: 'Transparencia del fondo (% opaco)', t: 'range', min: 0, max: 100 }, { p: Sy + 'finalScale', l: 'Tamaño %', t: 'range', min: 40, max: 160 }])}
@@ -237,6 +267,8 @@ const html = `
     <button class="sm" id="penclr">Limpiar todos los penales</button>
   </div>
   <div class="row"><button id="swap">⇄ Intercambiar equipos</button><button id="reset">Reiniciar goles a 0</button></div>
+  <div class="card"><h3>Aviso de ¡GOL!</h3>${flds([{ p: Sy + 'goalOpacity', l: 'Fondo del aviso (% opaco)', t: 'range', min: 20, max: 100 }, { p: Sy + 'goalScale', l: 'Tamaño del aviso %', t: 'range', min: 60, max: 160, step: 5 }])}
+    <button class="sm" id="goalTest">▶ Probar animación (con el equipo local)</button><div class="hint">Ojo: la prueba también se ve en Prism.</div></div>
   <details open><summary>🎨 Estilo del marcador</summary><button class="sm" data-reset="score">↺ Restaurar diseño por defecto</button>${flds(scoreStyle)}</details>
 </div>`;
 
@@ -297,8 +329,8 @@ function refresh() {
   const box = $('presets'); box.innerHTML = '';
   S.presets.forEach((p, i) => {
     const d = document.createElement('div'); d.className = 'pre';
-    const b = document.createElement('button'); b.className = 'ld'; b.textContent = p.title + (p.subtitle ? ' — ' + p.subtitle : '');
-    b.onclick = () => { S.headline.title = p.title; S.headline.subtitle = p.subtitle; S.headline.visible = true; push('headline'); refresh(); };
+    const b = document.createElement('button'); b.className = 'ld'; b.textContent = (p.tag ? '📍' + p.tag + ' · ' : '') + p.title + (p.subtitle ? ' — ' + p.subtitle : '');
+    b.onclick = () => { S.headline.title = p.title; S.headline.subtitle = p.subtitle; if (p.tag != null) S.headline.tag = p.tag; S.headline.visible = true; push('headline'); refresh(); };
     const x = document.createElement('button'); x.className = 'sm'; x.textContent = '×';
     x.onclick = () => { S.presets.splice(i, 1); push('presets'); refresh(); };
     d.append(b, x); box.append(d);
@@ -321,7 +353,7 @@ function build() {
   $('stS').onclick = e => { e.stopPropagation(); S.score.visible = !S.score.visible; push('score'); refresh(); };
   $('btnF').onclick = () => { S.score.final = S.score.final || { label: 'RESULTADO FINAL' }; S.score.final.show = !S.score.final.show; push('score'); refresh(); };
   $('updH').onclick = () => { if (document.activeElement) document.activeElement.blur(); push('headline'); };
-  $('savePre').onclick = () => { if (!S.headline.title) return; S.presets.push({ title: S.headline.title, subtitle: S.headline.subtitle }); push('presets'); refresh(); };
+  $('savePre').onclick = () => { if (!S.headline.title) return; S.presets.push({ title: S.headline.title, subtitle: S.headline.subtitle, tag: S.headline.tag || '' }); push('presets'); refresh(); };
   document.querySelectorAll('[data-inc]').forEach(b => b.onclick = () => { const t = S.score[b.dataset.inc]; t.score = Math.max(0, t.score + +b.dataset.d); push('score'); refresh(); });
   document.querySelectorAll('[data-per]').forEach(b => b.onclick = () => { S.score.period = b.dataset.per; S.score.pens.show = b.dataset.per === 'PENALES'; push('score'); refresh(); });
   document.querySelectorAll('[data-reset]').forEach(b => b.onclick = () => {
@@ -361,7 +393,127 @@ function build() {
     };
     rd.readAsDataURL(f);
   }));
+  buildExtras();
   built = true;
+}
+
+function readImage(file, max, done) {
+  const rd = new FileReader();
+  rd.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      done(c.toDataURL('image/png'));
+    };
+    img.src = rd.result;
+  };
+  rd.readAsDataURL(file);
+}
+
+// ----- biblioteca de equipos y partidos -----
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+let teams = {}, matches = {}, editId = null, tLogo = '';
+const lib = (path, val) => OV.libSet(path, val).catch(() => showLogin('Inicia sesión para poder cambiar cosas'));
+const byName = () => Object.keys(teams).sort((a, b) => teams[a].name.localeCompare(teams[b].name, 'es'));
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const btn = (text, fn, cls) => { const b = el('button', 'sm' + (cls ? ' ' + cls : ''), text); b.onclick = fn; return b; };
+const badge = t => { if (t && t.logo) { const i = el('img'); i.src = t.logo; i.alt = ''; return i; } const d = el('i'); d.style.background = t ? t.color : '#555'; return d; };
+const teamData = t => ({ name: t.name, short: t.short || '', color: t.color, logo: t.logo || '' });
+// guarda un equipo; si ya existe uno con el mismo nombre, lo actualiza
+function keepTeam(t, id) {
+  const name = (t.name || '').trim(); if (!name) return null;
+  id = id || Object.keys(teams).find(k => teams[k].name.trim().toLowerCase() === name.toLowerCase()) || OV.newId();
+  teams[id] = teamData(Object.assign({}, t, { name }));
+  lib('teams/' + id, teams[id]); return id;
+}
+function resetForm() {
+  editId = null; tLogo = ''; $('tName').value = ''; $('tShort').value = ''; $('tColor').value = '#1d4ed8';
+  $('tThumb').src = BLANK; $('tSave').textContent = '＋ Guardar equipo'; $('tCancel').style.display = 'none';
+}
+function useTeam(id, side) {
+  Object.assign(S.score[side], teamData(teams[id])); push('score'); refresh();
+}
+function loadMatch(m) {
+  const h = teams[m.home], a = teams[m.away]; if (!h || !a) return;
+  if (!confirm(`¿Cargar ${h.name} vs ${a.name}?\nSe ponen los goles en 0, los penales vacíos y el cronómetro en 00:00.`)) return;
+  const sc = S.score;
+  Object.assign(sc.home, teamData(h), { score: 0 }); Object.assign(sc.away, teamData(a), { score: 0 });
+  sc.title = m.title || ''; sc.venue = m.venue || ''; sc.period = '1ER TIEMPO';
+  sc.pens = { show: false, home: [], away: [] }; if (sc.final) sc.final.show = false;
+  push('score'); OV.clockAction('reset'); refresh(); scrollTo({ top: 0, behavior: 'smooth' });
+}
+function renderLib() {
+  if (!built) return;
+  const tb = $('teams'); tb.textContent = '';
+  byName().forEach(id => {
+    const t = teams[id], row = el('div', 'item'), acts = el('div', 'acts');
+    acts.append(btn('Local', () => useTeam(id, 'home'), 'pri'), btn('Visita', () => useTeam(id, 'away'), 'pri'),
+      btn('✎', () => { editId = id; tLogo = t.logo || ''; $('tName').value = t.name; $('tShort').value = t.short || ''; $('tColor').value = t.color; $('tThumb').src = tLogo || BLANK; $('tSave').textContent = '✔ Actualizar equipo'; $('tCancel').style.display = ''; $('tName').scrollIntoView({ block: 'center' }); }),
+      btn('×', () => {
+        if (!confirm(`¿Borrar ${t.name} de la lista? También se borran sus partidos guardados.`)) return;
+        Object.keys(matches).forEach(k => { if (matches[k].home === id || matches[k].away === id) lib('matches/' + k, null); });
+        if (editId === id) resetForm(); lib('teams/' + id, null);
+      }));
+    row.append(badge(t), el('div', 'nm', t.name), acts); tb.append(row);
+  });
+  if (!tb.children.length) tb.append(el('div', 'hint', 'Todavía no hay equipos guardados.'));
+  ['mHome', 'mAway'].forEach(sid => {
+    const s = $(sid), v = s.value; s.textContent = '';
+    s.add(new Option('— elegir —', ''));
+    byName().forEach(id => s.add(new Option(teams[id].name, id)));
+    s.value = teams[v] ? v : '';
+  });
+  const mb = $('matches'); mb.textContent = '';
+  Object.keys(matches).sort((a, b) => (matches[a].at || 0) - (matches[b].at || 0)).forEach(k => {
+    const m = matches[k], h = teams[m.home], a = teams[m.away]; if (!h || !a) return;
+    const row = el('div', 'item'), name = el('div', 'nm', `${h.name} vs ${a.name}`), acts = el('div', 'acts');
+    const info = [m.title, m.venue].filter(Boolean).join(' • '); if (info) name.append(el('small', '', info));
+    acts.append(btn('▶ Cargar', () => loadMatch(m), 'pri'), btn('×', () => { if (confirm('¿Borrar este partido de la lista?')) lib('matches/' + k, null); }));
+    row.append(badge(h), name, badge(a), acts); mb.append(row);
+  });
+  if (!mb.children.length) mb.append(el('div', 'hint', 'Todavía no hay partidos guardados.'));
+}
+function addMatch(home, away, title, venue) {
+  const id = OV.newId(); lib('matches/' + id, { home, away, title, venue, at: Date.now() });
+}
+function buildExtras() {
+  $('tUp').onclick = () => $('tFile').click();
+  $('tFile').onchange = e => { const f = e.target.files[0]; if (f) readImage(f, 300, u => { tLogo = u; $('tThumb').src = u; e.target.value = ''; }); };
+  $('tDel').onclick = () => { tLogo = ''; $('tThumb').src = BLANK; };
+  $('tCancel').onclick = resetForm;
+  $('tSave').onclick = () => {
+    if (!$('tName').value.trim()) return alert('Escribe el nombre del equipo');
+    keepTeam({ name: $('tName').value, short: $('tShort').value.trim() || $('tName').value.trim().slice(0, 3).toUpperCase(), color: $('tColor').value, logo: tLogo }, editId);
+    resetForm(); renderLib();
+  };
+  $('mAdd').onclick = () => {
+    const h = $('mHome').value, a = $('mAway').value;
+    if (!h || !a || h === a) { $('dTeams').open = true; return alert('Elige dos equipos distintos. Si no aparecen, guárdalos primero en "Equipos guardados".'); }
+    addMatch(h, a, $('mTitle').value.trim(), $('mVenue').value.trim()); $('mHome').value = $('mAway').value = '';
+  };
+  $('mCur').onclick = () => {
+    const h = keepTeam(S.score.home), a = keepTeam(S.score.away);
+    if (!h || !a || h === a) return alert('Los dos equipos necesitan nombres distintos');
+    addMatch(h, a, S.score.title || '', S.score.venue || ''); renderLib();
+  };
+  document.querySelectorAll('[data-keep]').forEach(b => b.onclick = () => {
+    if (!keepTeam(S.score[b.dataset.keep])) return;
+    renderLib(); b.textContent = '✔ Guardado'; setTimeout(() => b.textContent = '💾 Guardar este equipo en la lista', 1500);
+  });
+  $('goalTest').onclick = () => { S.score.goalTest = Date.now(); push('score'); };
+  document.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => {
+    const [dx, dy] = b.dataset.mv.split(',').map(Number), h = S.headline, c = h.logoSide || 'tr';
+    const lim = v => Math.max(-400, Math.min(900, v));
+    h.logoX = lim(+h.logoX + (c[1] === 'l' ? dx : -dx)); h.logoY = lim(+h.logoY + (c[0] === 't' ? dy : -dy));
+    push('headline'); refresh();
+  });
+  $('tThumb').src = BLANK;
+  setTimeout(() => {
+    OV.watch('teams', v => { teams = v || {}; renderLib(); });
+    OV.watch('matches', v => { matches = v || {}; renderLib(); });
+  });
 }
 
 function setTab(t) {
@@ -371,17 +523,29 @@ function setTab(t) {
 }
 $('tabH').onclick = () => setTab('H'); $('tabS').onclick = () => setTab('S');
 
-let outSize = '1080x720';
+let outSize = '1080x720', baseW = 0, baseH = 0;
 function fitPreview() {
   const [W, H] = outSize === 'auto' ? [1920, 1080] : outSize.split('x').map(Number);
   const box = $('pvbox'), f = $('pv');
   box.style.aspectRatio = W + ' / ' + H;
+  const mobile = matchMedia('(max-width:1000px)').matches;
+  if (innerWidth !== baseW) { baseW = innerWidth; baseH = 0; }
+  baseH = Math.max(baseH, innerHeight); // el teclado no achica la vista previa
+  // en celular: como máximo ~28% del alto de la pantalla
+  box.style.width = mobile ? Math.min($('pvbox').parentNode.clientWidth - 28, Math.round(baseH * .28 * W / H)) + 'px' : '';
+  const row = $('outrow'), home = mobile ? document.querySelector('.left') : document.querySelector('.right');
+  if (row.parentNode !== home) { if (mobile) home.append(row); else home.insertBefore(row, box); }
+  const mb = document.querySelector('.modebar').offsetHeight; if (mb) document.documentElement.style.setProperty('--mbh', mb + 'px');
   f.style.width = W + 'px'; f.style.height = H + 'px';
   f.style.transform = `scale(${box.clientWidth / W})`;
 }
 OV.watch('output', v => { outSize = (v && v.size) || '1080x720'; $('outsel').value = outSize; fitPreview(); });
 $('outsel').onchange = () => { outSize = $('outsel').value; fitPreview(); OV.setOutput(outSize).catch(() => showLogin('Inicia sesión para poder cambiar cosas')); };
 addEventListener('resize', fitPreview); fitPreview();
+// al escribir en el celular se esconden las pestañas para dejar más espacio
+const isTyping = e => e && e.matches && e.matches('input[type=text],input[type=email],input[type=password]');
+document.addEventListener('focusin', e => { if (isTyping(e.target)) document.body.classList.add('typing'); });
+document.addEventListener('focusout', () => setTimeout(() => { if (!isTyping(document.activeElement)) document.body.classList.remove('typing'); }, 150));
 
 function links(ips) {
   const items = [['Enlace para Prism (titular + marcador)', new URL('overlay.html', location.href).href]];

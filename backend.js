@@ -6,14 +6,15 @@
 
   const defaults = () => ({
     headline: {
-      visible: false, tagVisible: true, tag: 'EN VIVO', tagDot: true, showTime: true, timeFmt: '24',
+      visible: false, tagVisible: true, tag: 'CUATRO CAÑADAS', tagDot: true, showTime: true, timeFmt: '24',
+      liveVisible: true, liveText: 'EN VIVO', tagScale: 150, textAnim: 'push',
       title: 'TITULAR DE ÚLTIMA HORA', subtitle: 'Subtítulo o detalle de la noticia',
       logo: '', logoVisible: true, logoSide: 'tr', logoSize: 160, logoMargin: 30, logoAnim: 'none',
       design: 'cs',
       cs: {
         font: 'Oswald', fontCustom: '', titleSize: 72, titleColor: '#111111', uppercase: true,
         subSize: 34, subColor: '#5a5a5a',
-        tagBg: '#dc2626', tagColor: '#ffffff', dotColor: '#ffffff',
+        tagBg: '#dc2626', tagColor: '#ffffff', liveDot: '#ef4444',
         clockBg: '#1f1f1f', clockColor: '#ffffff',
         bottom: 40, anim: 'rise', animSec: 1.4,
         width: 1920, align: 'left', side: 0,
@@ -43,7 +44,8 @@
         widthAuto: true, widthPx: 1000,
         position: 'top-left', scale: 100, margin: 40,
         useShort: false, showClock: true, showPeriod: true, goalFlash: true,
-        finalBg: '#000000', finalBgOpacity: 65, finalScale: 100
+        finalBg: '#000000', finalBgOpacity: 65, finalScale: 100,
+        goalOpacity: 70, goalScale: 100
       }
     },
     clock: { running: false, base: 0, startedAt: 0, dir: 'up' },
@@ -77,6 +79,8 @@
     s.headline.logo = lg.hl || ''; s.score.home.logo = lg.home || ''; s.score.away.logo = lg.away || '';
     lastLogo.hl = s.headline.logo; lastLogo.home = s.score.home.logo; lastLogo.away = s.score.away.logo;
     { const mp = { left: 'tl', right: 'tr' }; if (mp[s.headline.logoSide]) s.headline.logoSide = mp[s.headline.logoSide]; }
+    // posición del logo: si todavía no se movió, usa el margen que ya tenías
+    ['logoX', 'logoY'].forEach(k => { if (s.headline[k] == null) s.headline[k] = s.headline.logoMargin; });
     s.serverNow = Date.now() + offset;
     return s;
   }
@@ -124,7 +128,8 @@
     const d = defaults(), s = clean((last || compose()));
     if (section === 'headline') {
       s.headline.style = d.headline.style; s.headline.cs = d.headline.cs;
-      ['tagDot', 'showTime', 'timeFmt', 'logoVisible', 'logoSide', 'logoSize', 'logoMargin', 'logoAnim'].forEach(k => { s.headline[k] = d.headline[k]; });
+      ['tagDot', 'showTime', 'timeFmt', 'logoVisible', 'logoSide', 'logoSize', 'logoMargin', 'logoAnim', 'liveVisible', 'tagScale', 'textAnim'].forEach(k => { s.headline[k] = d.headline[k]; });
+      s.headline.logoX = s.headline.logoY = d.headline.logoMargin;
       return save('headline', s.headline);
     }
     if (section === 'score') { s.score.style = d.score.style; return save('score', s.score); }
@@ -146,6 +151,9 @@
     onConnection(f) { db.ref('.info/connected').on('value', s => f(!!s.val())); },
     save, clockAction, resetDefaults, importState,
     watch(path, f) { R(path).on('value', s => f(s.val())); },
+    // biblioteca de equipos y partidos (solo la usa el panel; los overlays no la descargan)
+    newId: () => db.ref().push().key,
+    libSet: (path, val) => val == null ? R(path).remove() : R(path).set(clean(val)),
     setOutput: size => R('output').set({ size }),
     // sesión (solo el panel)
     onAuth(f) { firebase.auth().onAuthStateChanged(f); },

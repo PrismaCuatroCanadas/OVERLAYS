@@ -19,13 +19,14 @@ html,body{margin:0;padding:0;background:transparent;overflow:hidden}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @keyframes glow{0%,100%{filter:drop-shadow(0 0 2px rgba(255,255,255,.2))}50%{filter:drop-shadow(0 0 16px rgba(255,255,255,.95))}}
 #tagg{display:flex;align-items:stretch}
-#tag,#clock{font-size:30px;font-weight:700;letter-spacing:3px;padding:6px 24px;line-height:1.2;text-transform:uppercase;display:flex;align-items:center;white-space:nowrap}
+#stage{--ts:1.5}
+#tag,#clock{font-size:calc(30px * var(--ts));font-weight:700;letter-spacing:3px;padding:6px calc(20px * var(--ts));line-height:1.2;text-transform:uppercase;display:flex;align-items:center;white-space:nowrap}
 #clock{letter-spacing:2px}
-#dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:currentColor;margin-right:12px;animation:blink 1.1s steps(2,start) infinite}
+#dot{display:inline-block;flex:none;width:calc(14px * var(--ts));height:calc(14px * var(--ts));border-radius:50%;background:currentColor;margin-right:calc(11px * var(--ts));animation:blink 1.1s steps(2,start) infinite}
 @keyframes blink{50%{opacity:.15}}
-#box{box-sizing:border-box;padding:18px 32px 20px 32px;border-left:14px solid #fc0}
+#box{overflow:hidden;box-sizing:border-box;padding:18px 32px 20px 32px;border-left:14px solid #fc0}
 #title{line-height:1.05;font-weight:700}
-#subbox{box-sizing:border-box;padding:10px 32px 12px 32px;border-left:14px solid #fc0;display:none}
+#subbox{overflow:hidden;box-sizing:border-box;padding:10px 32px 12px 32px;border-left:14px solid #fc0;display:none}
 #sub{line-height:1.2;font-weight:500}
 /* ===== Diseño Capital Soyera (barra completa, medidas en lienzo 1920x1080) ===== */
 #cs{position:absolute;left:0;width:1920px;height:200px;bottom:40px;transition:transform 1.4s cubic-bezier(.2,.8,.2,1),opacity 1.2s ease}
@@ -35,8 +36,8 @@ html,body{margin:0;padding:0;background:transparent;overflow:hidden}
 #cs.off.slide.right{transform:translateX(105%)}
 #csband{position:absolute;left:0;right:0;top:0;height:150px;box-sizing:border-box;padding:14px 80px 14px 298px;display:flex;flex-direction:column;
  background:linear-gradient(90deg,#e5e5e5 0,#e5e5e5 37%,#d2d2d2 50%,#c5c5c5 55.5%,#bababa 74%,#bababa 100%)}
-#cstop{position:absolute;left:298px;bottom:100%;display:flex;align-items:stretch;height:42px;z-index:2}
-#cstag,#csclock{display:flex;align-items:center;font-size:27px;font-weight:700;letter-spacing:3px;padding:0 20px;white-space:nowrap;text-transform:uppercase}
+#cstop{position:absolute;left:298px;bottom:100%;display:flex;align-items:stretch;height:calc(42px * var(--ts));z-index:2}
+#cstag,#csclock{display:flex;align-items:center;line-height:1.2;font-size:calc(27px * var(--ts));font-weight:700;letter-spacing:3px;padding:0 calc(18px * var(--ts));white-space:nowrap;text-transform:uppercase}
 #cstag{border-radius:6px 0 0 0}#csclock{border-radius:0 6px 0 0}
 #cstop.solo #cstag,#cstop.solo #csclock{border-radius:6px 6px 0 0}
 #cstop.edge{left:0}
@@ -46,10 +47,11 @@ html,body{margin:0;padding:0;background:transparent;overflow:hidden}
 #csbox.off.rise{transform:translateY(-120px)}
 #csbox.off.slide{transform:translateX(-130%)}
 #cstop.screen{position:static;flex-direction:column;align-items:stretch;height:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
-#cstop.screen #cstag,#cstop.screen #csclock{justify-content:center;padding:8px 28px}
+#cstop.screen #cstag,#cstop.screen #csclock{justify-content:center;padding:calc(7px * var(--ts)) calc(22px * var(--ts))}
 #cstop.screen #cstag{border-radius:8px 8px 0 0}#cstop.screen #csclock{border-radius:0 0 8px 8px}
 #cstop.screen.solo #cstag,#cstop.screen.solo #csclock{border-radius:8px}
-#csdot{display:inline-block;width:14px;height:14px;border-radius:50%;background:currentColor;margin-right:12px;animation:blink 1.1s steps(2,start) infinite}
+.lv+.hr{margin-left:calc(14px * var(--ts))}
+#csdot{display:inline-block;flex:none;width:calc(14px * var(--ts));height:calc(14px * var(--ts));border-radius:50%;background:currentColor;margin-right:calc(11px * var(--ts));animation:blink 1.1s steps(2,start) infinite}
 #csmain{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 #cstitle{font-weight:700;line-height:1.05}
 #cssub{font-weight:600;line-height:1.2;margin-top:4px}
@@ -65,11 +67,11 @@ html,body{margin:0;padding:0;background:transparent;overflow:hidden}
 <body>
 <div id="stage">
 <div id="cs" class="off rise">
-  <div id="cstop"><div id="cstag"><i id="csdot"></i><span id="cstagt"></span></div><div id="csclock"></div></div>
+  <div id="cstop"><div id="cstag"><span id="cstagt"></span></div><div id="csclock"><i id="csdot"></i><span class="lv" id="cslive"></span><span class="hr" id="cstime"></span></div></div>
   <div id="csband">
     <div id="csmain"><div id="cstitle"></div><div id="cssub"></div></div>
   </div>
-  <div id="csstrip"><span class="l">Canal Digital</span><span class="c">Capital Soyera Noticias</span><span class="r">Envianos tu Reporte: 60025300</span></div>
+  <div id="csstrip"><span class="l">Red Digital</span><span class="c">Capital Soyera Noticias</span><span class="r">Envianos tu reporte: 70037128</span></div>
   <div id="csshinew"><i id="csshine"></i></div>
   <div id="csbadge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 113 112">
 <defs>
@@ -87,7 +89,7 @@ html,body{margin:0;padding:0;background:transparent;overflow:hidden}
 <div id="csbox"></div>
 <img id="logo" alt=""><div id="pos"><div id="lt" class="off slide left">
   <div id="top">
-    <div id="tagg"><div id="tag"><i id="dot"></i><span id="tagt"></span></div><div id="clock"></div></div>
+    <div id="tagg"><div id="tag"><span id="tagt"></span></div><div id="clock"><i id="dot"></i><span class="lv" id="live"></span><span class="hr" id="timev"></span></div></div>
   </div>
   <div id="box"><div id="title"></div></div>
   <div id="subbox"><div id="sub"></div></div>
@@ -95,7 +97,7 @@ html,body{margin:0;padding:0;background:transparent;overflow:hidden}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="firebase-config.js"></script>
-<script src="backend.js"></script>
+<script src="backend.js?v=2"></script>
 <script>
 const $ = id => document.getElementById(id);
 function rgba(hex, a) {
@@ -111,12 +113,62 @@ function nowText() {
   if (fmt12) { const ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return h + ':' + m + ' ' + ap; }
   return String(h).padStart(2, '0') + ':' + m;
 }
-function tick() { const t = nowText(); $('clock').textContent = t; $('csclock').textContent = t; }
+function tick() { const t = nowText(); $('timev').textContent = t; $('cstime').textContent = t; }
 setInterval(tick, 1000);
 
-let H = null;
+// qué lleva cada cuadro: [lugar]  [● EN VIVO  hora]
+function parts(h) {
+  const live = h.liveVisible !== false && !!(h.liveText || '').trim();
+  const time = !!h.showTime;
+  // si el lugar dice lo mismo que "EN VIVO", no se repite
+  const same = live && (h.tag || '').trim().toUpperCase() === h.liveText.trim().toUpperCase();
+  return { place: h.tagVisible && !!(h.tag || '').trim() && !same, live, time, box: live || time };
+}
+function fillBox(ids, h, p) {
+  const [dot, live, time] = ids.map($);
+  dot.style.display = p.live && h.tagDot ? 'inline-block' : 'none';
+  live.style.display = p.live ? 'inline' : 'none'; live.textContent = p.live ? h.liveText : '';
+  live.className = p.live ? 'lv' : '';
+  time.style.display = p.time ? 'inline' : 'none';
+}
+
+// ----- animación suave cuando cambia el texto (o pasas a otro titular guardado)
+let H = null, shown = null, busy = false;
+const keys = h => {
+  const c = (h.design || 'cs') === 'cs' ? h.cs : h.style;
+  return { main: JSON.stringify([h.title, h.subtitle, c.font, c.fontCustom, c.uppercase]), tag: h.tag || '', live: h.liveText || '', design: h.design || 'cs' };
+};
+const FX = {
+  push: { out: [{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(-60%)', opacity: 0 }], in: [{ transform: 'translateY(60%)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }] },
+  side: { out: [{ transform: 'translateX(0)', opacity: 1 }, { transform: 'translateX(70px)', opacity: 0 }], in: [{ transform: 'translateX(-90px)', opacity: 0 }, { transform: 'translateX(0)', opacity: 1 }] },
+  blink: { out: [{ opacity: 1, transform: 'scaleY(1)' }, { opacity: 0, transform: 'scaleY(.15)' }], in: [{ opacity: 0, transform: 'scaleY(.15)' }, { opacity: 1, transform: 'scaleY(1)' }] }
+};
+function targets(h, k) {
+  const cs = k.design === 'cs', ids = [];
+  if (k.main !== shown.main) ids.push(...(cs ? ['csmain'] : ['title', 'sub']));
+  if (k.tag !== shown.tag) ids.push(cs ? 'cstagt' : 'tagt');
+  if (k.live !== shown.live) ids.push(cs ? 'cslive' : 'live');
+  return ids.map($);
+}
 function render(h) {
+  const wasVisible = !!(H && H.visible);
   H = h;
+  if (busy) return; // al terminar la salida se dibuja lo más nuevo
+  const k = keys(h), fx = FX[h.textAnim || 'push'];
+  const els = shown && shown.design === k.design ? targets(h, k) : [];
+  if (!fx || !els.length || !h.visible || !wasVisible) { shown = k; paint(h); return; }
+  busy = true;
+  els.forEach(e => { if (e.tagName === 'SPAN') e.style.display = 'inline-block'; });
+  const outs = els.map(e => e.animate(fx.out, { duration: 230, easing: 'ease-in', fill: 'forwards' }));
+  setTimeout(() => {
+    busy = false; shown = keys(H); paint(H);
+    els.forEach(e => { if (e.tagName === 'SPAN' && e.style.display !== 'none') e.style.display = 'inline-block'; });
+    outs.forEach(a => a.cancel());
+    els.forEach(e => e.animate(fx.in, { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' }));
+  }, 240);
+}
+function paint(h) {
+  $('stage').style.setProperty('--ts', (h.tagScale || 150) / 100);
   const isCS = (h.design || 'cs') === 'cs';
   $('cs').style.display = isCS ? 'block' : 'none'; $('pos').style.display = isCS ? 'none' : ''; if (!isCS) $('csbox').style.display = 'none';
   const st = h.style, pos = $('pos'), lt = $('lt'), r = st.radius;
@@ -130,11 +182,11 @@ function render(h) {
   const tr = st.uppercase ? 'uppercase' : 'none';
   fmt12 = h.timeFmt === '12';
 
-  const showTag = h.tagVisible && !!h.tag, showClock = !!h.showTime, hasLogo = !!h.logo;
+  const p = parts(h), showTag = p.place, showClock = p.box, hasLogo = !!h.logo;
   const hasTop = showTag || showClock;
   const tag = $('tag'), clock = $('clock');
   tag.style.display = showTag ? 'flex' : 'none';
-  $('tagt').textContent = h.tag; $('dot').style.display = h.tagDot ? 'inline-block' : 'none';
+  $('tagt').textContent = h.tag; fillBox(['dot', 'live', 'timev'], h, p);
   $('dot').style.background = st.dotColor || '#ef4444';
   tag.style.background = st.tagBg; tag.style.color = st.tagColor; tag.style.fontFamily = font;
   tag.style.borderRadius = `${r}px ${showClock ? 0 : r}px 0 0`;
@@ -152,11 +204,12 @@ function render(h) {
     logo.style.display = 'block';
   } else logo.style.display = 'none';
   logo.style.top = logo.style.bottom = logo.style.left = logo.style.right = 'auto';
-  logo.style[side[0] === 't' ? 'top' : 'bottom'] = (h.logoMargin || 0) + 'px';
-  logo.style[side[1] === 'l' ? 'left' : 'right'] = (h.logoMargin || 0) + 'px';
+  logo.style[side[0] === 't' ? 'top' : 'bottom'] = (+(h.logoY != null ? h.logoY : h.logoMargin) || 0) + 'px';
+  logo.style[side[1] === 'l' ? 'left' : 'right'] = (+(h.logoX != null ? h.logoX : h.logoMargin) || 0) + 'px';
   logo.style.width = h.logoSize + 'px';
   logo.className = h.logoAnim && h.logoAnim !== 'none' ? h.logoAnim : '';
   if (isCS) { renderCS(h); return; }
+  pos.style.display = '';
   $('top').style.display = hasTop ? 'flex' : 'none';
 
   const hasSub = !!(h.subtitle && h.subtitle.trim());
@@ -188,7 +241,7 @@ function renderCS(h) {
   $('csshinew').style.display = c.shine === false ? 'none' : 'block';
   $('csshine').style.animationDuration = (+c.shineSec || 5) + 's';
   const font = `'${c.fontCustom || c.font}', Impact, Arial, sans-serif`;
-  const showTag = h.tagVisible && !!h.tag, showClock = !!h.showTime;
+  const p = parts(h), showTag = p.place, showClock = p.box;
   const tag = $('cstag'), clock = $('csclock'), top = $('cstop');
   // dónde va la etiqueta + hora: sobre la pleca (junto al texto o pegada a la izquierda) o cuadrito en la pantalla
   const tp = c.tagPos || 'edge', host = $('csbox'), want = tp === 'screen' ? host : root;
@@ -201,8 +254,8 @@ function renderCS(h) {
   host.style.left = host.style.top = (c.tagMargin == null ? 40 : +c.tagMargin) + 'px';
   host.style.transitionDuration = root.style.transitionDuration;
   tag.style.display = showTag ? 'flex' : 'none'; clock.style.display = showClock ? 'flex' : 'none';
-  $('cstagt').textContent = h.tag; $('csdot').style.display = h.tagDot ? 'inline-block' : 'none';
-  tag.style.background = c.tagBg; tag.style.color = c.tagColor; $('csdot').style.background = c.dotColor;
+  $('cstagt').textContent = h.tag; fillBox(['csdot', 'cslive', 'cstime'], h, p);
+  tag.style.background = c.tagBg; tag.style.color = c.tagColor; $('csdot').style.background = c.liveDot || '#ef4444';
   clock.style.background = c.clockBg; clock.style.color = c.clockColor;
   tag.style.fontFamily = clock.style.fontFamily = font;
   tick();
@@ -215,6 +268,6 @@ function renderCS(h) {
   let z = c.titleSize; t.style.fontSize = z + 'px';
   while (box.scrollHeight > box.clientHeight + 1 && z > 28) { z -= 2; t.style.fontSize = z + 'px'; }
 }
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (H) render(H); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (H) paint(H); });
 OV.subscribe(d => { try { render(d.headline); } catch (err) { console.error(err); } });
 </script></body></html>
