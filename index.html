@@ -4,14 +4,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bebas+Neue&family=Montserrat:wght@600;800&family=Oswald:wght@500;700&family=Poppins:wght@600;800&family=Roboto+Condensed:wght@700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;overflow-x:hidden;background:#0f1115;color:#e5e7eb;font:14px/1.35 system-ui,Segoe UI,Arial,sans-serif}
+body{margin:0;overflow-x:clip;background:#0f1115;color:#e5e7eb;font:14px/1.35 system-ui,Segoe UI,Arial,sans-serif}
 header{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;padding:10px 16px;background:#161a22;border-bottom:1px solid #262b36}
 h1{font-size:17px;margin:0;display:flex;align-items:center;gap:8px}
 #dot{width:10px;height:10px;border-radius:50%;background:#ef4444}#dot.ok{background:#22c55e}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
 .lk{display:flex;align-items:center;gap:6px;background:#0f1115;border:1px solid #2b3140;border-radius:8px;padding:4px 6px 4px 10px;font-size:12px}
 .lk code{color:#93c5fd}
-button{font:inherit;cursor:pointer;border:0;border-radius:7px;padding:7px 12px;background:#2b3345;color:#e5e7eb}
+button{font:inherit;cursor:pointer;border:0;border-radius:7px;padding:7px 12px;background:#2b3345;color:#e5e7eb;touch-action:manipulation}
 button:hover{background:#38425a}
 button.pri{background:#2563eb}button.pri:hover{background:#1d4ed8}
 button.live{background:#16a34a;font-weight:700;font-size:16px;padding:12px;width:100%}
@@ -20,70 +20,89 @@ button.sm{padding:4px 9px}
 .wrap{display:grid;grid-template-columns:440px 1fr;height:calc(100vh - 54px - 76px)}
 .left{overflow:auto;padding:12px 14px;border-right:1px solid #262b36}
 .right{padding:14px;overflow:auto}
-.modebar{display:flex;gap:10px;padding:10px 14px;background:#11141b;border-bottom:1px solid #262b36;position:sticky;top:0;z-index:20}
-.mode{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;min-height:56px;background:#1b2030;border:2px solid #2b3345;border-radius:12px;font-size:19px;font-weight:800;letter-spacing:1px}
+.modebar{display:flex;gap:8px;padding:10px 14px;background:#11141b;border-bottom:1px solid #262b36;position:sticky;top:0;z-index:20}
+.mode{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;min-height:56px;background:#1b2030;border:2px solid #2b3345;border-radius:12px;font-size:17px;font-weight:800;letter-spacing:.5px}
 .mode.act{background:#1d4ed8;border-color:#93c5fd}
 .mode .mt{flex:1;text-align:left}
 .ms{font-size:12px;font-weight:800;letter-spacing:.5px;padding:7px 12px;border-radius:999px;background:#374151;color:#d1d5db;white-space:nowrap}
 .ms.on{background:#dc2626;color:#fff;animation:msp 1.4s ease-in-out infinite}
 @keyframes msp{50%{opacity:.7}}
 .fld{display:block;margin:7px 0}.fld>span{display:block;font-size:12px;color:#9ca3af;margin-bottom:3px}
-.fld input[type=text],.fld input[type=number],.fld select{width:100%;padding:7px 9px;border-radius:7px;border:1px solid #2b3140;background:#0f1115;color:#e5e7eb;font:inherit}
-.fld input[type=range]{width:100%}.fld input[type=color]{width:100%;height:32px;padding:0;border:1px solid #2b3140;border-radius:7px;background:#0f1115}
-.v{color:#93c5fd;font-weight:600}
-.chk{display:flex;align-items:center;gap:8px;margin:7px 0}
+.fld input[type=text],.fld select,.inp{width:100%;padding:7px 9px;border-radius:7px;border:1px solid #2b3140;background:#0f1115;color:#e5e7eb;font:inherit}
+.fld input[type=color]{width:100%;height:32px;padding:0;border:1px solid #2b3140;border-radius:7px;background:#0f1115}
+.stp{display:flex;gap:6px;align-items:stretch}
+.stp button{flex:0 0 52px;font-size:22px;font-weight:700;line-height:1;padding:0;min-height:42px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.stp input{flex:1;min-width:0;text-align:center;font-weight:700;color:#93c5fd}
+.chk{display:flex;align-items:center;gap:8px;margin:9px 0}
+.chk input{width:20px;height:20px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
-details{background:#161a22;border:1px solid #262b36;border-radius:10px;padding:6px 12px;margin:12px 0}
-summary{cursor:pointer;font-weight:600;padding:6px 0}
-.card{background:#161a22;border:1px solid #262b36;border-radius:10px;padding:10px 12px;margin:12px 0}
+details{background:#161a22;border:1px solid #262b36;border-radius:10px;padding:4px 12px;margin:10px 0}
+details details{background:#11141b;margin:8px 0}
+summary{cursor:pointer;font-weight:700;padding:9px 0;font-size:15px}
+details details>summary{font-weight:600;font-size:13px;color:#cbd5e1}
+.card{background:#161a22;border:1px solid #262b36;border-radius:10px;padding:10px 12px;margin:10px 0}
 .card h3{margin:0 0 6px;font-size:14px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.big{font-size:34px;font-weight:800;min-width:48px;text-align:center}
+.big{font-size:44px;font-weight:800;min-width:48px;text-align:center;line-height:1.1}
 .thumb{width:48px;height:48px;object-fit:contain;background:#0f1115;border:1px solid #2b3140;border-radius:6px}
-.pre{display:flex;gap:4px;margin:4px 0}.pre .ld{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pre{display:flex;gap:4px;margin:4px 0;align-items:center}
+.pre .ld{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:44px}
 #clk{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;min-width:100px}
-#pvbox{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:10px;border:1px solid #262b36;
+#pvbox{position:relative;width:100%;margin:0 auto;aspect-ratio:3/2;overflow:hidden;border-radius:10px;border:1px solid #262b36;
  background:conic-gradient(#2a2f3a 25%,#1f232c 0 50%,#2a2f3a 0 75%,#1f232c 0) 0 0/28px 28px}
-#pvbox iframe{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:0 0;background:transparent}
+#pvbox iframe{position:absolute;left:0;top:0;width:1080px;height:720px;border:0;transform-origin:0 0;background:transparent}
 .hint{color:#9ca3af;font-size:12px;margin:6px 0}
-.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.pad button{font-size:20px;padding:8px}
-.item{display:flex;align-items:center;gap:8px;background:#0f1115;border:1px solid #2b3140;border-radius:8px;padding:6px;margin:6px 0}
-.item .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
-.item small{display:block;color:#9ca3af;font-weight:400;overflow:hidden;text-overflow:ellipsis}
-.item img,.item i{width:34px;height:34px;object-fit:contain;flex:none;border-radius:50%}.item img{border-radius:4px}
-.item .acts{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
-.inp{width:100%;padding:8px 9px;border-radius:7px;border:1px solid #2b3140;background:#0f1115;color:#e5e7eb;font:inherit;margin:4px 0}
-@media(max-width:1000px){.wrap{grid-template-columns:1fr;height:auto}.left{border-right:0;overflow:visible}.right{order:-1;padding:8px 14px 0}
- .wrap{display:flex;flex-direction:column}.right{position:sticky;flex:none;top:var(--mbh,70px);z-index:15;overflow:visible;padding:6px 14px;background:#0f1115;border-bottom:1px solid #262b36;box-shadow:0 6px 12px #0008}.right>.hint{display:none}#pvbox{margin:0 auto;border-radius:8px}
- .modebar{padding:6px 10px;gap:8px}.mode{flex-direction:column;justify-content:center;gap:2px;font-size:14px;padding:3px 4px 5px;min-height:58px}.mode .mt{flex:none;align-self:stretch;text-align:center;padding:5px 0 3px}.ms{font-size:11px;padding:4px 10px}
- body.typing .modebar{display:none}body.typing .right{top:0}
- input,select{scroll-margin-top:calc(var(--mbh,70px) + 35vh)}body.typing input{scroll-margin-top:35vh}input,select,textarea{font-size:16px!important}.links{margin-left:0;width:100%}.lk{width:100%;justify-content:space-between}.lk code{overflow:hidden;text-overflow:ellipsis}
- button,.fld input,.fld select{min-height:40px}.hint#pvInfo{display:none}}
+#pvsticky{box-sizing:border-box}
+.gl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gl>div{background:#0f1115;border-radius:10px;padding:8px;text-align:center}
+.gl .nm{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gl .row{justify-content:center;flex-wrap:nowrap}
+.gl button{min-height:44px;font-size:18px}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.lib .it{background:#0f1115;border:1px solid #2b3140;border-radius:10px;padding:6px;text-align:center;display:flex;flex-direction:column;gap:5px}
+.lib .it img{width:100%;height:74px;object-fit:contain;background:conic-gradient(#2a2f3a 25%,#1f232c 0 50%,#2a2f3a 0 75%,#1f232c 0) 0 0/14px 14px;border-radius:6px}
+.lib .it .n{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lib .it .row{justify-content:center;gap:4px}
+.lib.pick .it{cursor:pointer}.lib.pick .it:active{border-color:#93c5fd}
+.tabs{display:flex;gap:6px;margin:6px 0 8px}.tabs button{flex:1;padding:8px 4px;font-size:13px}.tabs button.act{background:#2563eb}
+#picker{display:none;position:fixed;inset:0;z-index:90;background:#0f1115f2;padding:14px;overflow:auto}
+#picker .in{max-width:640px;margin:0 auto}
+@media(max-width:1000px){
+ .wrap{display:flex;flex-direction:column;height:auto}.left{border-right:0;overflow:visible}.right{display:contents}
+ #pvsticky{order:-1;position:sticky;top:var(--mbh,92px);z-index:15;background:#0f1115;padding:6px 14px 8px;border-bottom:1px solid #262b36}
+ .pvctl{order:5;padding:0 14px 24px}
+ .mode{flex-direction:column;justify-content:center;gap:5px;font-size:14px;padding:8px 4px;min-height:68px}.mode .mt{flex:none;text-align:center}.ms{font-size:11px;padding:5px 8px}
+ input,select,textarea{font-size:16px!important}.links{margin-left:0;width:100%}
+ button,.fld select{min-height:40px}.hint#pvInfo{display:none}}
 </style></head>
 <body>
 <div id="login" style="display:none;position:fixed;inset:0;z-index:99;background:#0f1115ee;align-items:center;justify-content:center;padding:20px">
   <div class="card" style="max-width:340px;width:100%"><h3>🔒 Acceso al panel</h3>
-    <input type="email" id="lem" placeholder="Correo" autocomplete="username" style="width:100%;padding:10px;border-radius:7px;border:1px solid #2b3140;background:#0f1115;color:#e5e7eb;font:inherit;margin:8px 0 0">
-    <input type="password" id="lpw" placeholder="Contraseña" autocomplete="current-password" style="width:100%;padding:10px;border-radius:7px;border:1px solid #2b3140;background:#0f1115;color:#e5e7eb;font:inherit;margin:8px 0">
+    <input type="email" id="lem" placeholder="Correo" autocomplete="username" class="inp" style="margin:8px 0 0;padding:10px">
+    <input type="password" id="lpw" placeholder="Contraseña" autocomplete="current-password" class="inp" style="margin:8px 0;padding:10px">
     <button class="pri" style="width:100%" onclick="doLogin()">Entrar</button><div id="lmsg" class="hint" style="color:#f87171"></div></div>
 </div>
+<div id="picker"><div class="in">
+  <div class="row" style="justify-content:space-between"><b style="font-size:16px">🖼️ Elige una imagen</b><button id="pkClose">✕ Cerrar</button></div>
+  <div class="tabs" id="pkTabs"></div>
+  <div class="row" style="margin-bottom:8px"><button class="pri sm" id="pkUp">⬆ Subir nueva</button><span class="hint" style="margin:0">Se guarda también en la biblioteca.</span></div>
+  <div class="lib pick" id="pkGrid"></div>
+</div></div>
+<input type="file" id="fileAny" accept="image/*" multiple style="display:none">
 <header>
   <h1><span id="dot"></span> Overlays en Vivo</h1>
   <div class="links" id="links"></div>
 </header>
 <div class="modebar">
-  <button class="mode act" id="tabH"><span class="mt">📰 TITULAR</span><span class="ms" id="stH" title="Toca para poner al aire o quitar">APAGADO</span></button>
-  <button class="mode" id="tabS"><span class="mt">⚽ MARCADOR</span><span class="ms" id="stS" title="Toca para poner al aire o quitar">APAGADO</span></button>
+  <button class="mode act" id="tabH"><span class="mt">📰 TITULAR</span><span class="ms" id="stH" >APAGADO</span></button>
+  <button class="mode" id="tabS"><span class="mt">⚽ MARCADOR</span><span class="ms" id="stS" >APAGADO</span></button>
+  <button class="mode" id="tabL" style="flex:.7"><span class="mt">🖼️ BIBLIOTECA</span></button>
 </div>
 <div class="wrap">
-  <div class="left">
-    <div id="app"></div>
-  </div>
+  <div class="left"><div id="app"></div></div>
   <div class="right">
-    <div class="hint">Vista previa (fondo cuadriculado = transparente). Es exactamente lo que verá Prism.</div>
-    <div class="row" id="outrow" style="margin:0 0 8px"><b style="font-size:13px">Tamaño de salida:</b>
-      <select id="outsel" style="padding:7px;border-radius:7px;background:#0f1115;color:#e5e7eb;border:1px solid #2b3140"><option value="1080x720">1080 x 720 (recomendado)</option><option value="1280x720">1280 x 720</option><option value="1920x1080">1920 x 1080</option><option value="auto">Automático (tamaño del widget)</option></select></div>
-    <div id="pvbox"><iframe id="pv" src="overlay.html"></iframe></div>
+    <div class="hint">Vista previa (fondo cuadriculado = transparente). Es lo que verá Prism.</div>
+    <div id="pvsticky"><div id="pvbox"><iframe id="pv" src="overlay.html"></iframe></div></div>
     <div class="hint" id="pvInfo"></div>
   </div>
 </div>
@@ -91,83 +110,81 @@ summary{cursor:pointer;font-weight:600;padding:6px 0}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="firebase-config.js"></script>
-<script src="backend.js?v=2"></script>
+<script src="backend.js"></script>
 <script>
+const $ = id => document.getElementById(id);
 const FONTS = ['Oswald','Anton','Bebas Neue','Roboto Condensed','Montserrat','Poppins','Archivo Black','Impact','Arial','Verdana','Georgia','Courier New'].map(f => [f, f]);
+// campos: texto, color, lista, casilla y "num" (botones − / + en vez de barra deslizante)
 const fld = s => {
   const p = s.p;
   if (s.t === 'check') return `<label class="chk"><input type="checkbox" data-p="${p}"><span>${s.l}</span></label>`;
   let i = '';
   if (s.t === 'text') i = `<input type="text" data-p="${p}">`;
   else if (s.t === 'color') i = `<input type="color" data-p="${p}">`;
-  else if (s.t === 'range') i = `<input type="range" data-p="${p}" min="${s.min}" max="${s.max}" step="${s.step || 1}">`;
+  else if (s.t === 'num') i = `<div class="stp"><button type="button" data-sd="-1" aria-label="menos">−</button><input type="text" inputmode="decimal" data-p="${p}" data-num data-min="${s.min}" data-max="${s.max}" data-step="${s.step || 1}"><button type="button" data-sd="1" aria-label="más">+</button></div>`;
   else if (s.t === 'select') i = `<select data-p="${p}">${s.o.map(o => `<option value="${o[0]}">${o[1]}</option>`).join('')}</select>`;
-  return `<label class="fld"><span>${s.l}${s.t === 'range' ? ' <b class="v"></b>' : ''}</span>${i}</label>`;
+  return `<${s.t === 'num' ? 'div' : 'label'} class="fld"><span>${s.l}</span>${i}</${s.t === 'num' ? 'div' : 'label'}>`;
 };
 const flds = a => a.map(fld).join('');
+const N = (p, l, min, max, step) => ({ p, l, t: 'num', min, max, step });
 
-const H = 'headline.style.';
-const headlineStyle = [
-  { p: H + 'font', l: 'Tipo de letra', t: 'select', o: FONTS },
-  { p: H + 'fontCustom', l: 'Otra fuente instalada en tu PC (opcional)', t: 'text' },
-  { p: H + 'titleSize', l: 'Tamaño del titular', t: 'range', min: 30, max: 130 },
-  { p: H + 'titleColor', l: 'Color del titular', t: 'color' },
-  { p: H + 'subSize', l: 'Tamaño del subtítulo', t: 'range', min: 16, max: 80 },
-  { p: H + 'subColor', l: 'Color del texto del subtítulo', t: 'color' },
-  { p: H + 'subBg', l: 'Color de fondo del subtítulo', t: 'color' },
-  { p: H + 'subBgOpacity', l: 'Opacidad fondo del subtítulo %', t: 'range', min: 0, max: 100 },
-  { p: H + 'bg', l: 'Color de fondo', t: 'color' },
-  { p: H + 'bgOpacity', l: 'Opacidad del fondo %', t: 'range', min: 0, max: 100 },
-  { p: H + 'accent', l: 'Color de la barra lateral', t: 'color' },
-  { p: H + 'tagBg', l: 'Fondo del lugar', t: 'color' },
-  { p: H + 'tagColor', l: 'Texto del lugar', t: 'color' },
-  { p: H + 'dotColor', l: 'Color del punto parpadeante', t: 'color' },
-  { p: H + 'clockBg', l: 'Fondo de EN VIVO + hora', t: 'color' },
-  { p: H + 'clockColor', l: 'Texto de EN VIVO + hora', t: 'color' },
-  { p: H + 'align', l: 'Posición horizontal', t: 'select', o: [['left', 'Izquierda'], ['center', 'Centro'], ['right', 'Derecha']] },
-  { p: H + 'bottom', l: 'Altura desde abajo (px)', t: 'range', min: 0, max: 900 },
-  { p: H + 'side', l: 'Margen lateral (px)', t: 'range', min: 0, max: 400 },
-  { p: H + 'width', l: 'Ancho (px)', t: 'range', min: 400, max: 1900, step: 10 },
-  { p: H + 'radius', l: 'Esquinas redondeadas', t: 'range', min: 0, max: 40 },
-  { p: H + 'uppercase', l: 'Todo en MAYÚSCULAS', t: 'check' },
-  { p: H + 'anim', l: 'Animación de entrada', t: 'select', o: [['slide', 'Deslizar'], ['fade', 'Aparecer'], ['rise', 'Subir']] },
-];
-const Cc = 'headline.cs.';
-const csStyle = [
+const Cc = 'headline.cs.', Hh = 'headline.';
+const fTitle = [{ p: Hh + 'title', l: 'Titular', t: 'text' }, { p: Hh + 'subtitle', l: 'Subtítulo', t: 'text' }];
+const fLetter = [
   { p: Cc + 'font', l: 'Tipo de letra', t: 'select', o: FONTS },
   { p: Cc + 'fontCustom', l: 'Otra fuente instalada (opcional)', t: 'text' },
-  { p: Cc + 'titleSize', l: 'Tamaño del titular (se achica solo si no cabe)', t: 'range', min: 30, max: 130 },
+  N(Cc + 'titleSize', 'Tamaño del titular (se achica solo si no cabe)', 30, 130, 2),
   { p: Cc + 'titleColor', l: 'Color del titular', t: 'color' },
   { p: Cc + 'uppercase', l: 'Titular en MAYÚSCULAS', t: 'check' },
-  { p: Cc + 'subSize', l: 'Tamaño del subtítulo', t: 'range', min: 16, max: 80 },
-  { p: Cc + 'subColor', l: 'Color del subtítulo', t: 'color' },
-  { p: Cc + 'tagBg', l: 'Lugar: color de fondo', t: 'color' },
-  { p: Cc + 'tagColor', l: 'Lugar: color del texto', t: 'color' },
-  { p: Cc + 'clockBg', l: 'EN VIVO + hora: color de fondo', t: 'color' },
-  { p: Cc + 'clockColor', l: 'EN VIVO + hora: color del texto', t: 'color' },
-  { p: Cc + 'liveDot', l: 'Punto parpadeante', t: 'color' },
-  { p: Cc + 'tagPos', l: 'Dónde van el lugar y EN VIVO + hora', t: 'select', o: [['edge', 'Sobre la pleca, pegado a la izquierda'], ['text', 'Sobre la pleca, junto al texto'], ['screen', 'Cuadrito arriba a la izquierda de la pantalla']] },
-  { p: Cc + 'tagMargin', l: 'Cuadrito: margen al borde (px)', t: 'range', min: 0, max: 300 },
-  { p: Cc + 'bottom', l: 'Altura desde abajo (px)', t: 'range', min: 0, max: 600 },
-  { p: Cc + 'width', l: 'Largo (ancho) de la pleca (px)', t: 'range', min: 1100, max: 1920, step: 10 },
+  N(Cc + 'subSize', 'Tamaño del subtítulo', 16, 80, 2),
+  { p: Cc + 'subColor', l: 'Color del subtítulo', t: 'color' }
+];
+const fPlace = [{ p: Hh + 'tag', l: 'Lugar (ej. CUATRO CAÑADAS)', t: 'text' }];
+const fPlaceOpt = [
+  { p: Hh + 'tagVisible', l: 'Mostrar cuadro del lugar', t: 'check' },
+  { p: Cc + 'liveShow', l: 'Mostrar "EN VIVO"', t: 'check' },
+  { p: Cc + 'liveText', l: 'Palabra del cuadro rojo', t: 'text' },
+  { p: Hh + 'tagDot', l: 'Punto parpadeante', t: 'check' },
+  { p: Hh + 'showTime', l: 'Mostrar la hora actual', t: 'check' },
+  { p: Hh + 'timeFmt', l: 'Formato de hora', t: 'select', o: [['24', '24 horas'], ['12', '12 horas (AM/PM)']] },
+  { p: Cc + 'locBg', l: 'Lugar: color de fondo', t: 'color' },
+  { p: Cc + 'locColor', l: 'Lugar: color del texto', t: 'color' },
+  { p: Cc + 'tagBg', l: 'EN VIVO: color de fondo', t: 'color' },
+  { p: Cc + 'tagColor', l: 'EN VIVO: color del texto', t: 'color' },
+  { p: Cc + 'dotColor', l: 'Punto parpadeante: color', t: 'color' },
+  { p: Cc + 'clockBg', l: 'Hora: color de fondo', t: 'color' },
+  { p: Cc + 'clockColor', l: 'Hora: color del texto', t: 'color' },
+  N(Cc + 'tagSize', 'Tamaño de letra (lugar, EN VIVO y hora)', 20, 80, 2),
+  { p: Cc + 'tagPos', l: 'Dónde va', t: 'select', o: [['edge', 'Sobre la pleca, pegado a la izquierda'], ['text', 'Sobre la pleca, junto al texto'], ['screen', 'Cuadrito arriba a la izquierda de la pantalla']] },
+  N(Cc + 'tagMargin', 'Cuadrito: margen al borde (px)', 0, 300, 5)
+];
+const fLogoOpt = [
+  { p: Hh + 'logoVisible', l: 'Mostrar logo', t: 'check' },
+  { p: Hh + 'logoSide', l: 'Esquina', t: 'select', o: [['tl', 'Arriba izquierda'], ['tr', 'Arriba derecha'], ['bl', 'Abajo izquierda'], ['br', 'Abajo derecha']] },
+  N(Hh + 'logoSize', 'Ancho del logo (px)', 40, 1920, 10),
+  N(Hh + 'logoMarginY', 'Mover arriba/abajo: margen vertical (px)', 0, 1000, 5),
+  N(Hh + 'logoMarginX', 'Mover a los lados: margen horizontal (px)', 0, 1900, 5),
+  { p: Hh + 'logoAnim', l: 'Animación', t: 'select', o: [['none', 'Ninguna'], ['pulse', 'Latido'], ['float', 'Flotar'], ['glow', 'Resplandor'], ['spin', 'Giro 3D horizontal']] },
+  { p: Hh + 'logoShine', l: 'Brillo que recorre el logo (como el de la pleca)', t: 'check' }
+];
+const fBar = [
+  N(Cc + 'bottom', 'Altura desde abajo (px)', 0, 600, 5),
+  N(Cc + 'width', 'Largo (ancho) de la pleca (px)', 1100, 1920, 20),
   { p: Cc + 'align', l: 'Posición horizontal (si la acortas)', t: 'select', o: [['left', 'Izquierda'], ['center', 'Centro'], ['right', 'Derecha']] },
-  { p: Cc + 'side', l: 'Margen lateral (px, si la acortas)', t: 'range', min: 0, max: 400 },
-  { p: Cc + 'anim', l: 'Animación de entrada', t: 'select', o: [['rise', 'Subir'], ['slide', 'Deslizar'], ['fade', 'Aparecer']] },
-  { p: Cc + 'animSec', l: 'Duración de entrada y salida (segundos)', t: 'range', min: 0.4, max: 4, step: 0.1 },
-  { p: Cc + 'shine', l: 'Brillo que recorre la pleca', t: 'check' },
-  { p: Cc + 'shineSec', l: 'Brillo: cada cuántos segundos', t: 'range', min: 2, max: 15 },
+  N(Cc + 'side', 'Margen lateral (px, si la acortas)', 0, 400, 10),
+  { p: Cc + 'shine', l: 'Brillo que recorre la pleca', t: 'check' }
 ];
 const Sy = 'score.style.';
 const scoreStyle = [
   { p: Sy + 'font', l: 'Tipo de letra', t: 'select', o: FONTS },
   { p: Sy + 'fontCustom', l: 'Otra fuente instalada (opcional)', t: 'text' },
   { p: Sy + 'position', l: 'Posición en pantalla', t: 'select', o: [['top-left', 'Arriba izquierda'], ['top-center', 'Arriba centro'], ['top-right', 'Arriba derecha'], ['bottom-left', 'Abajo izquierda'], ['bottom-center', 'Abajo centro'], ['bottom-right', 'Abajo derecha']] },
-  { p: Sy + 'scale', l: 'Tamaño general %', t: 'range', min: 40, max: 200 },
+  N(Sy + 'scale', 'Tamaño general %', 40, 200, 5),
   { p: Sy + 'widthAuto', l: 'Ancho automático (según los nombres)', t: 'check' },
-  { p: Sy + 'widthPx', l: 'Ancho total del marcador (px) — desactiva "automático" para usarlo', t: 'range', min: 500, max: 1800, step: 10 },
-  { p: Sy + 'margin', l: 'Margen al borde (px)', t: 'range', min: 0, max: 300 },
+  N(Sy + 'widthPx', 'Ancho total (px) — quita "automático" para usarlo', 500, 1800, 20),
+  N(Sy + 'margin', 'Margen al borde (px)', 0, 300, 5),
   { p: Sy + 'bg', l: 'Fondo de equipos', t: 'color' },
-  { p: Sy + 'bgOpacity', l: 'Opacidad fondo %', t: 'range', min: 0, max: 100 },
+  N(Sy + 'bgOpacity', 'Opacidad fondo %', 0, 100, 5),
   { p: Sy + 'textColor', l: 'Texto de equipos', t: 'color' },
   { p: Sy + 'scoreBg', l: 'Fondo del marcador', t: 'color' },
   { p: Sy + 'scoreColor', l: 'Números del marcador', t: 'color' },
@@ -180,126 +197,113 @@ const scoreStyle = [
   { p: Sy + 'infoBg', l: 'Torneo / estadio: color 1', t: 'color' },
   { p: Sy + 'infoBg2', l: 'Torneo / estadio: color 2 (degradado)', t: 'color' },
   { p: Sy + 'infoColor', l: 'Torneo / estadio: texto', t: 'color' },
-  { p: Sy + 'useShort', l: 'Usar abreviatura (3 letras) en vez del nombre', t: 'check' },
+  { p: Sy + 'useShort', l: 'Usar abreviatura (3 letras)', t: 'check' },
   { p: Sy + 'showClock', l: 'Mostrar cronómetro', t: 'check' },
   { p: Sy + 'showPeriod', l: 'Mostrar periodo (1T, 2T…)', t: 'check' },
   { p: Sy + 'goalFlash', l: 'Aviso animado de ¡GOL!', t: 'check' },
+  N(Sy + 'goalBgOpacity', 'Aviso de GOL: opacidad del fondo %', 10, 100, 5),
+  N(Sy + 'goalScale', 'Aviso de GOL: tamaño %', 40, 130, 5)
+];
+const fFinal = [
+  { p: 'score.final.label', l: 'Texto superior', t: 'text' },
+  { p: Sy + 'finalBg', l: 'Color de fondo', t: 'color' },
+  N(Sy + 'finalBgOpacity', 'Opacidad del fondo %', 0, 100, 5),
+  N(Sy + 'finalScale', 'Tamaño %', 40, 160, 5)
 ];
 
 const team = (side, label) => `
-<div class="card"><h3>${label}</h3>
+<div style="margin:10px 0;padding-top:6px;border-top:1px solid #262b36"><b>${label}</b>
   <div class="grid2">${flds([{ p: `score.${side}.name`, l: 'Nombre', t: 'text' }, { p: `score.${side}.short`, l: 'Abreviatura', t: 'text' }])}</div>
   <div class="grid2">${fld({ p: `score.${side}.color`, l: 'Color del equipo', t: 'color' })}
-    <div class="fld"><span>Escudo</span><div class="row"><img class="thumb" id="th_${side}" alt=""><input type="file" id="file_${side}" accept="image/*" style="display:none">
-    <button class="sm" onclick="document.getElementById('file_${side}').click()">Subir</button><button class="sm" data-clear="${side}">Quitar</button></div></div></div>
-  <div class="row" style="justify-content:center;margin-top:6px">
-    <button data-inc="${side}" data-d="-1" style="font-size:20px;padding:6px 16px">−</button>
-    <div class="big" id="sc_${side}">0</div>
-    <button class="pri" data-inc="${side}" data-d="1" style="font-size:20px;padding:6px 16px">+1 GOL</button>
-  </div>
-  <div class="row" style="justify-content:center;margin-top:8px"><button class="sm" data-keep="${side}">💾 Guardar este equipo en la lista</button></div>
+    <div class="fld"><span>Escudo</span><div class="row"><img class="thumb" id="th_${side}" alt="">
+    <button class="sm" data-lib="${side}">📚 Biblioteca</button><button class="sm" data-up="${side}">Subir</button><button class="sm" data-clear="${side}">Quitar</button></div></div></div>
 </div>`;
 
 const html = `
 <div id="pH">
   <button class="live" id="btnH">MOSTRAR TITULAR</button>
-  <div class="card"><h3>Diseño</h3>${fld({ p: 'headline.design', l: 'Diseño del titular', t: 'select', o: [['cs', 'Capital Soyera (barra completa)'], ['classic', 'Clásico']] })}</div>
-  <div class="card"><h3>Texto</h3>
-    ${flds([{ p: 'headline.tag', l: 'Lugar / ubicación (ej. CUATRO CAÑADAS)', t: 'text' }, { p: 'headline.tagVisible', l: 'Mostrar lugar', t: 'check' }, { p: 'headline.liveVisible', l: 'Mostrar EN VIVO junto a la hora', t: 'check' }, { p: 'headline.liveText', l: 'Palabra junto a la hora', t: 'text' }, { p: 'headline.tagDot', l: 'Punto parpadeante junto a EN VIVO', t: 'check' }, { p: 'headline.showTime', l: 'Mostrar hora actual', t: 'check' }, { p: 'headline.timeFmt', l: 'Formato de hora', t: 'select', o: [['24', '24 horas (18:30)'], ['12', '12 horas (6:30 PM)']] }, { p: 'headline.title', l: 'Titular', t: 'text' }, { p: 'headline.subtitle', l: 'Subtítulo (déjalo vacío y su fondo desaparece)', t: 'text' }, { p: 'headline.textAnim', l: 'Animación al cambiar el texto', t: 'select', o: [['push', 'Empuje hacia arriba'], ['side', 'Empuje de lado'], ['blink', 'Pestañeo'], ['none', 'Sin animación']] }, { p: 'headline.tagScale', l: 'Tamaño de lugar, EN VIVO y hora %', t: 'range', min: 80, max: 220, step: 5 }])}
-    <div class="hint">El texto se envía al presionar Enter, al salir del campo o con el botón.</div>
-    <div class="row"><button class="pri" id="updH">Actualizar texto</button><button id="savePre">💾 Guardar en lista</button></div>
-  </div>
-  <div class="card"><h3>Logo (esquina de la pantalla)</h3>
-    <div class="hint">El logo es independiente del titular: puede quedarse fijo en pantalla aunque ocultes el titular. Para un marco de pantalla completa, sube un PNG transparente y pon el ancho en 1920 y el margen en 0.</div>
-    <div class="row"><img class="thumb" id="th_hl" alt=""><input type="file" id="file_hl" accept="image/*" style="display:none">
-      <button class="sm" onclick="document.getElementById('file_hl').click()">Subir logo</button><button class="sm" data-clear="hl">Quitar</button></div>
-    ${flds([{ p: 'headline.logoVisible', l: 'Mostrar logo', t: 'check' }, { p: 'headline.logoSide', l: 'Esquina', t: 'select', o: [['tl', 'Arriba izquierda'], ['tr', 'Arriba derecha'], ['bl', 'Abajo izquierda'], ['br', 'Abajo derecha']] }, { p: 'headline.logoSize', l: 'Ancho del logo (px)', t: 'range', min: 40, max: 1920, step: 10 }, { p: 'headline.logoY', l: 'Mover: distancia desde arriba / abajo (px)', t: 'range', min: -400, max: 900 }, { p: 'headline.logoX', l: 'Mover: distancia desde el costado (px)', t: 'range', min: -400, max: 900 }, { p: 'headline.logoAnim', l: 'Animación del logo', t: 'select', o: [['none', 'Sin animación'], ['pulse', 'Latido'], ['float', 'Flotar'], ['glow', 'Brillo']] }])}
-    <div class="hint">Ajuste fino (cada toque mueve 5 px). Los valores negativos sirven para logos que traen espacio vacío alrededor.</div>
-    <div class="pad"><button data-mv="0,-5">↑</button><button data-mv="0,5">↓</button><button data-mv="-5,0">←</button><button data-mv="5,0">→</button></div>
-  </div>
-  <div class="card"><h3>Titulares guardados</h3><div class="hint">Clic = poner al aire ese titular.</div><div id="presets"></div></div>
-  <details open id="dCS"><summary>🎨 Estilo Capital Soyera</summary><div class="hint">El logo CS y la franja de abajo son fijos. Tu logo extra va en la esquina (tarjeta Logo).</div><button class="sm" data-reset="headline">↺ Restaurar diseño por defecto</button>${flds(csStyle)}</details>
-  <details open id="dCL"><summary>🎨 Estilo del titular (clásico)</summary><button class="sm" data-reset="headline">↺ Restaurar diseño por defecto</button>${flds(headlineStyle)}</details>
+  <details open id="dPre"><summary>⭐ Titulares guardados <span class="hint" style="display:inline">(un toque = al aire)</span></summary><div id="presets"></div></details>
+  <details open><summary>✏️ Titular y subtítulo</summary>
+    ${flds(fTitle)}
+    <div class="row"><button class="pri" id="updH">✅ Actualizar</button><button id="savePre">💾 Guardar en la lista</button></div>
+    <details><summary>🔤 Letra, tamaño y color</summary>${flds(fLetter)}</details>
+  </details>
+  <details open><summary>📍 Lugar</summary>
+    ${flds(fPlace)}
+    <details><summary>⚙️ EN VIVO, hora, colores y posición</summary>${flds(fPlaceOpt)}</details>
+  </details>
+  <details><summary>🖼️ Logo</summary>
+    <div class="row"><img class="thumb" id="th_hl" alt=""><button class="sm" data-lib="hl">📚 Biblioteca</button><button class="sm" data-up="hl">Subir</button><button class="sm" data-clear="hl">Quitar</button></div>
+    <details><summary>⚙️ Tamaño, posición, animación y brillo</summary>${flds(fLogoOpt)}</details>
+  </details>
+  <details><summary>📐 Pleca (posición y brillo)</summary>${flds(fBar)}<button class="sm" data-reset="headline">↺ Restaurar diseño por defecto</button></details>
 </div>
 <div id="pS" style="display:none">
   <button class="live" id="btnS">MOSTRAR MARCADOR</button>
   <button class="live" id="btnF" style="margin-top:8px">MOSTRAR RESULTADO FINAL</button>
-  <details open><summary>📋 Partidos guardados</summary>
-    <div class="hint">Toca "Cargar" cuando toque jugar: pone los equipos y escudos, goles en 0 y cronómetro en 00:00. Para sacarlo al aire usa MOSTRAR MARCADOR.</div>
-    <div id="matches"></div>
-    <div class="grid2"><label class="fld"><span>Local</span><select id="mHome"></select></label><label class="fld"><span>Visitante</span><select id="mAway"></select></label></div>
-    <input class="inp" type="text" id="mTitle" placeholder="Torneo / competición (opcional)">
-    <input class="inp" type="text" id="mVenue" placeholder="Estadio / sede (opcional)">
-    <div class="row"><button class="pri" id="mAdd">＋ Agregar partido</button><button id="mCur">💾 Guardar el partido actual</button></div>
-  </details>
-  <details id="dTeams"><summary>🛡 Equipos guardados (nombre y escudo)</summary>
-    <div class="hint">Aquí preparas los equipos sin tocar el marcador que está al aire.</div>
-    <input class="inp" type="text" id="tName" placeholder="Nombre del equipo">
-    <input class="inp" type="text" id="tShort" placeholder="Abreviatura (3 letras)">
-    <div class="grid2"><label class="fld"><span>Color</span><input type="color" id="tColor" value="#1d4ed8"></label>
-      <div class="fld"><span>Escudo</span><div class="row"><img class="thumb" id="tThumb" alt=""><input type="file" id="tFile" accept="image/*" style="display:none"><button class="sm" id="tUp">Subir</button><button class="sm" id="tDel">Quitar</button></div></div></div>
-    <div class="row"><button class="pri" id="tSave">＋ Guardar equipo</button><button id="tCancel" style="display:none">Cancelar</button></div>
-    <div id="teams"></div>
-  </details>
-  <div class="card"><h3>Resultado final (grande, al centro)</h3>
-    <div class="hint">Oculta el marcador y muestra escudos, nombres y goles en grande. Al ocultarlo, vuelve el marcador si estaba al aire.</div>
-    ${flds([{ p: 'score.final.label', l: 'Texto superior', t: 'text' }, { p: Sy + 'finalBg', l: 'Color de fondo', t: 'color' }, { p: Sy + 'finalBgOpacity', l: 'Transparencia del fondo (% opaco)', t: 'range', min: 0, max: 100 }, { p: Sy + 'finalScale', l: 'Tamaño %', t: 'range', min: 40, max: 160 }])}
+  <details open><summary>⭐ Partidos guardados <span class="hint" style="display:inline">(un toque = carga)</span></summary>
+    <div id="matchList"></div><button class="sm pri" id="svM" style="margin:6px 0 8px">💾 Guardar partido actual</button></details>
+  <div class="card"><h3>⚽ Goles</h3>
+    <div class="gl">${['home', 'away'].map(sd => `<div><div class="nm" id="gn_${sd}"></div><div class="big" id="sc_${sd}">0</div>
+      <div class="row"><button data-inc="${sd}" data-d="-1">−</button><button class="pri" data-inc="${sd}" data-d="1">+1 GOL</button></div></div>`).join('')}</div>
   </div>
-  <div class="card"><h3>Cronómetro y periodo</h3>
+  <div class="card"><h3>⏱️ Cronómetro y periodo</h3>
     <div class="row"><div id="clk">00:00</div>
       <button class="pri sm" data-clk="start">▶ Iniciar</button><button class="sm" data-clk="pause">⏸ Pausar</button>
-      <button class="sm" data-clk="reset">⏮ Reiniciar (00:00)</button>
+      <button class="sm" data-clk="reset">⏮ 00:00</button>
       <button class="sm" data-clk="add:60">+1 min</button><button class="sm" data-clk="add:-60">−1 min</button></div>
-    <div class="row" style="margin-top:8px"><input type="text" id="setT" placeholder="mm:ss  (ej. 45:00)" style="width:140px;padding:6px 8px;border-radius:7px;border:1px solid #2b3140;background:#0f1115;color:#e5e7eb">
+    <div class="row" style="margin-top:8px"><input type="text" id="setT" placeholder="mm:ss  (ej. 45:00)" class="inp" style="width:140px">
       <button class="sm" id="setTb">Poner tiempo</button>
-      <select id="dir" style="padding:6px;border-radius:7px;background:#0f1115;color:#e5e7eb;border:1px solid #2b3140"><option value="up">Cuenta hacia arriba</option><option value="down">Cuenta regresiva</option></select></div>
-    <div class="hint" style="margin-top:10px">Periodo (un toque lo escribe en el marcador):</div>
+      <select id="dir" class="inp" style="width:auto"><option value="up">Hacia arriba</option><option value="down">Regresiva</option></select></div>
+    <div class="hint" style="margin-top:10px">Periodo:</div>
     <div class="row">${['1ER TIEMPO', 'ENTRETIEMPO', 'SDO TIEMPO', '1ER T. EXTRA', '2DO T. EXTRA', 'PENALES', 'FINAL'].map(x => `<button class="sm" data-per="${x}">${x}</button>`).join('')}</div>
     ${flds([{ p: 'score.period', l: 'Periodo (texto libre)', t: 'text' }, { p: 'score.title', l: 'Torneo / competición', t: 'text' }, { p: 'score.venue', l: 'Estadio / sede', t: 'text' }])}
   </div>
-  ${team('home', 'Equipo local')}${team('away', 'Equipo visitante')}
-  <div class="card"><h3>Penales</h3>
+  <details><summary>👕 Equipos y escudos</summary>
+    ${team('home', 'Equipo local')}${team('away', 'Equipo visitante')}
+    <div class="row"><button id="swap">⇄ Intercambiar</button><button id="reset">Goles a 0</button></div>
+    <div style="margin:10px 0;padding-top:6px;border-top:1px solid #262b36"><b>⭐ Equipos guardados</b>
+      <div class="row" style="margin:6px 0"><button class="sm pri" id="svTH">💾 Guardar local</button><button class="sm pri" id="svTA">💾 Guardar visitante</button></div>
+      <div id="teamsList"></div></div>
+  </details>
+  <details><summary>🥅 Penales</summary>
     ${fld({ p: 'score.pens.show', l: 'Mostrar penales debajo del marcador', t: 'check' })}
-    <div class="hint">Toca un icono para cambiarlo entre ✓ y ✕. La × lo elimina.</div>
     ${['home', 'away'].map(sd => `<div style="margin:10px 0"><b id="pl_${sd}"></b>
       <div class="row" style="margin:6px 0"><button class="sm pri" data-pen="${sd}:1">✓ Gol</button><button class="sm" data-pen="${sd}:0" style="background:#991b1b">✕ Falló</button><button class="sm" data-penundo="${sd}">↶ Borrar último</button></div>
       <div class="row" id="pens_${sd}"></div></div>`).join('')}
-    <button class="sm" id="penclr">Limpiar todos los penales</button>
+    <button class="sm" id="penclr">Limpiar penales</button>
+  </details>
+  <details><summary>🏁 Resultado final: opciones</summary>${flds(fFinal)}</details>
+  <details><summary>🎨 Estilo del marcador</summary><button class="sm" data-reset="score">↺ Restaurar por defecto</button>${flds(scoreStyle)}</details>
+</div>
+<div id="pL" style="display:none">
+  <div class="card"><h3>🖼️ Biblioteca en línea</h3>
+    <div class="hint">Sube aquí logos, escudos y otras imágenes una sola vez. Quedan guardadas en línea y las eliges con un toque desde el titular o los equipos.</div>
+    <label class="fld"><span>Subir como</span><select id="libKind"><option value="escudo">Escudo de equipo</option><option value="logo">Logo</option><option value="otro">Otro</option></select></label>
+    <button class="pri" id="libUp" style="width:100%">⬆ Subir imágenes (puedes elegir varias)</button>
+    <div class="tabs" id="libTabs"></div>
+    <div class="lib" id="libGrid"></div>
   </div>
-  <div class="row"><button id="swap">⇄ Intercambiar equipos</button><button id="reset">Reiniciar goles a 0</button></div>
-  <div class="card"><h3>Aviso de ¡GOL!</h3>${flds([{ p: Sy + 'goalOpacity', l: 'Fondo del aviso (% opaco)', t: 'range', min: 20, max: 100 }, { p: Sy + 'goalScale', l: 'Tamaño del aviso %', t: 'range', min: 60, max: 160, step: 5 }])}
-    <button class="sm" id="goalTest">▶ Probar animación (con el equipo local)</button><div class="hint">Ojo: la prueba también se ve en Prism.</div></div>
-  <details open><summary>🎨 Estilo del marcador</summary><button class="sm" data-reset="score">↺ Restaurar diseño por defecto</button>${flds(scoreStyle)}</details>
 </div>`;
 
 let S = null, off = 0, built = false, tab = 'H', offered = false;
 const lastPush = {}, timers = {};
 const get = p => p.split('.').reduce((o, k) => o == null ? o : o[k], S);
 const set = (p, v) => { const k = p.split('.'); let o = S; for (let i = 0; i < k.length - 1; i++) o = o[k[i]]; o[k[k.length - 1]] = v; };
-const post = (url, body) => Promise.resolve();
 function showLogin(msg) { $('login').style.display = 'flex'; $('lmsg').textContent = msg || ''; }
-function checkAuth() {
-  OV.onAuth(u => { if (u) $('login').style.display = 'none'; else showLogin(''); });
-}
-function doLogin() {
-  $('lmsg').textContent = '';
-  OV.login($('lem').value.trim(), $('lpw').value).catch(() => showLogin('Correo o contraseña incorrectos'));
-}
-const saveSec = (sec, val) => OV.save(sec, val).catch(e => { dot(false); showLogin('Inicia sesión para poder cambiar cosas'); });
+function checkAuth() { OV.onAuth(u => { if (u) $('login').style.display = 'none'; else showLogin(''); }); }
+function doLogin() { $('lmsg').textContent = ''; OV.login($('lem').value.trim(), $('lpw').value).catch(() => showLogin('Correo o contraseña incorrectos')); }
+const saveSec = (sec, val) => OV.save(sec, val).catch(() => { dot(false); showLogin('Inicia sesión para poder cambiar cosas'); });
 function push(sec) { lastPush[sec] = Date.now(); clearTimeout(timers[sec]); timers[sec] = setTimeout(() => { lastPush[sec] = Date.now(); saveSec(sec, S[sec]); }, 120); }
-const dot = ok => document.getElementById('dot').className = ok ? 'ok' : '';
-const $ = id => document.getElementById(id);
+const dot = ok => $('dot').className = ok ? 'ok' : '';
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 
 function refresh() {
   [['H', S.headline.visible], ['S', S.score.visible]].forEach(([k, v]) => { const e = $('st' + k); e.textContent = v ? '● AL AIRE' : 'APAGADO'; e.classList.toggle('on', !!v); });
-  { const cs = (S.headline.design || 'cs') === 'cs'; $('dCS').style.display = cs ? '' : 'none'; $('dCL').style.display = cs ? 'none' : ''; }
   document.querySelectorAll('[data-p]').forEach(el => {
     const v = get(el.dataset.p);
-    const isText = el.type === 'text';
-    if (isText && el === document.activeElement) return;
+    if ((el.type === 'text') && el === document.activeElement) return;
     if (el.type === 'checkbox') el.checked = !!v; else el.value = v == null ? '' : v;
-    const out = el.closest('label') && el.closest('label').querySelector('.v');
-    if (out) out.textContent = el.value;
   });
   $('btnH').textContent = S.headline.visible ? 'OCULTAR TITULAR (está al aire)' : 'MOSTRAR TITULAR';
   $('btnH').classList.toggle('on', S.headline.visible);
@@ -309,11 +313,11 @@ function refresh() {
   $('btnF').textContent = fo ? 'OCULTAR RESULTADO FINAL (está al aire)' : 'MOSTRAR RESULTADO FINAL';
   $('btnF').classList.toggle('on', fo);
   ['home', 'away'].forEach(sd => {
-    $('sc_' + sd).textContent = S.score[sd].score;
-    const t = $('th_' + sd); t.src = S.score[sd].logo || 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+    $('sc_' + sd).textContent = S.score[sd].score; $('gn_' + sd).textContent = S.score[sd].name;
+    $('th_' + sd).src = S.score[sd].logo || BLANK;
   });
   $('dir').value = S.clock.dir;
-  $('th_hl').src = S.headline.logo || 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+  $('th_hl').src = S.headline.logo || BLANK;
   ['home', 'away'].forEach(sd => {
     $('pl_' + sd).textContent = S.score[sd].name;
     const box = $('pens_' + sd); box.innerHTML = '';
@@ -329,45 +333,145 @@ function refresh() {
   const box = $('presets'); box.innerHTML = '';
   S.presets.forEach((p, i) => {
     const d = document.createElement('div'); d.className = 'pre';
-    const b = document.createElement('button'); b.className = 'ld'; b.textContent = (p.tag ? '📍' + p.tag + ' · ' : '') + p.title + (p.subtitle ? ' — ' + p.subtitle : '');
-    b.onclick = () => { S.headline.title = p.title; S.headline.subtitle = p.subtitle; if (p.tag != null) S.headline.tag = p.tag; S.headline.visible = true; push('headline'); refresh(); };
-    const x = document.createElement('button'); x.className = 'sm'; x.textContent = '×';
-    x.onclick = () => { S.presets.splice(i, 1); push('presets'); refresh(); };
+    const b = document.createElement('button'); b.className = 'ld'; b.textContent = p.title + (p.subtitle ? ' — ' + p.subtitle : '');
+    b.onclick = () => { S.headline.title = p.title; S.headline.subtitle = p.subtitle; S.headline.visible = true; push('headline'); refresh(); };
+    const x = document.createElement('button'); x.className = 'sm'; x.textContent = '×'; x.style.minHeight = '44px';
+    x.onclick = () => { if (confirm('¿Borrar este titular guardado?')) { S.presets.splice(i, 1); push('presets'); refresh(); } };
     d.append(b, x); box.append(d);
   });
+  if (!S.presets.length) box.innerHTML = '<div class="hint">Aún no hay titulares guardados. Escribe uno abajo y toca "Guardar en la lista".</div>';
 }
+
+// ----- botones − / + (toque = un paso; mantener presionado = repite)
+function stepInput(el, dir) {
+  const min = +el.dataset.min, max = +el.dataset.max, st = +el.dataset.step || 1;
+  let v = parseFloat(el.value); if (isNaN(v)) v = get(el.dataset.p) || 0;
+  v = Math.round((v + dir * st) / st) * st; v = Math.max(min, Math.min(max, +v.toFixed(3)));
+  el.value = v; el.dispatchEvent(new Event('change', { bubbles: true }));
+}
+function wireSteppers() {
+  document.querySelectorAll('.stp button').forEach(b => {
+    const el = b.parentNode.querySelector('input'), d = +b.dataset.sd; let t1, t2;
+    const stop = () => { clearTimeout(t1); clearInterval(t2); };
+    b.addEventListener('pointerdown', e => { e.preventDefault(); stop(); stepInput(el, d); t1 = setTimeout(() => { t2 = setInterval(() => stepInput(el, d), 90); }, 450); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => b.addEventListener(ev, stop));
+    b.addEventListener('contextmenu', e => e.preventDefault());
+    b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stepInput(el, d); } });
+  });
+}
+
+// ----- biblioteca de imágenes (se guarda en Firebase: overlay/library)
+let LIB = [], libFilter = 'all', pkFilter = 'all', pkCb = null, upCb = null;
+const KINDS = [['all', 'Todo'], ['escudo', 'Escudos'], ['logo', 'Logos'], ['otro', 'Otros']];
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function fileToPng(f, max) {
+  return new Promise((ok, bad) => {
+    const rd = new FileReader();
+    rd.onerror = bad;
+    rd.onload = () => {
+      const img = new Image(); img.onerror = bad;
+      img.onload = () => {
+        const k = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); ok(c.toDataURL('image/png'));
+      };
+      img.src = rd.result;
+    };
+    rd.readAsDataURL(f);
+  });
+}
+async function uploadFiles(files, kind) {
+  const out = [];
+  for (const f of files) {
+    try {
+      const data = await fileToPng(f, kind === 'escudo' ? 400 : 1280), id = uid();
+      const item = { name: f.name.replace(/\.[^.]+$/, '').slice(0, 40) || 'imagen', kind, data, t: Date.now() };
+      LIB.unshift(Object.assign({ id }, item)); renderLib();
+      OV.libSet(id, item).catch(() => showLogin('Inicia sesión para poder guardar en la biblioteca'));
+      out.push(item);
+    } catch (e) { alert('No se pudo leer la imagen: ' + f.name); }
+  }
+  return out;
+}
+function pickFile(multi) { const fa = $('fileAny'); fa.multiple = !!multi; fa.value = ''; return new Promise(res => { upCb = res; fa.click(); }); }
+$('fileAny').addEventListener('change', e => { const fs = [...e.target.files]; if (upCb && fs.length) upCb(fs); upCb = null; });
+function tabsHtml(host, cur, fn) {
+  host.innerHTML = '';
+  KINDS.forEach(([k, n]) => { const b = document.createElement('button'); b.textContent = n; b.className = cur === k ? 'act' : ''; b.onclick = () => fn(k); host.append(b); });
+}
+function gridInto(grid, filter, onPick) {
+  grid.innerHTML = '';
+  const items = LIB.filter(i => filter === 'all' || i.kind === filter);
+  if (!items.length) { grid.innerHTML = '<div class="hint" style="grid-column:1/-1">No hay imágenes aquí todavía.</div>'; return; }
+  items.forEach(i => {
+    const d = document.createElement('div'); d.className = 'it';
+    const im = document.createElement('img'); im.src = i.data; im.alt = i.name;
+    const n = document.createElement('div'); n.className = 'n'; n.textContent = i.name;
+    d.append(im, n);
+    if (onPick) d.onclick = () => onPick(i);
+    else {
+      const r = document.createElement('div'); r.className = 'row';
+      const a = document.createElement('button'); a.className = 'sm'; a.textContent = '✏️'; a.title = 'Cambiar nombre';
+      a.onclick = () => { const nn = prompt('Nombre:', i.name); if (nn) { i.name = nn.slice(0, 40); OV.libSet(i.id, { name: i.name, kind: i.kind, data: i.data, t: i.t }).catch(() => showLogin('Inicia sesión')); renderLib(); } };
+      const x = document.createElement('button'); x.className = 'sm'; x.textContent = '🗑'; x.title = 'Borrar';
+      x.onclick = () => { if (confirm('¿Borrar "' + i.name + '" de la biblioteca?')) { LIB = LIB.filter(z => z.id !== i.id); OV.libDel(i.id).catch(() => showLogin('Inicia sesión')); renderLib(); } };
+      r.append(a, x); d.append(r);
+    }
+    grid.append(d);
+  });
+}
+function renderLib() {
+  if (!built) return;
+  tabsHtml($('libTabs'), libFilter, k => { libFilter = k; renderLib(); });
+  gridInto($('libGrid'), libFilter);
+  if ($('picker').style.display === 'block') { tabsHtml($('pkTabs'), pkFilter, k => { pkFilter = k; renderLib(); }); gridInto($('pkGrid'), pkFilter, i => { const cb = pkCb; closePicker(); cb && cb(i.data); }); }
+}
+let pkKind = 'logo';
+function openPicker(kind, cb) { pkCb = cb; pkKind = kind; pkFilter = 'all'; $('picker').style.display = 'block'; renderLib(); }
+function closePicker() { $('picker').style.display = 'none'; pkCb = null; }
+OV.watch('library', v => { LIB = v ? Object.entries(v).map(([id, o]) => Object.assign({ id }, o)).filter(o => o.data).sort((a, b) => (b.t || 0) - (a.t || 0)) : []; renderLib(); });
+
+function setImage(key, data) { if (key === 'hl') { S.headline.logo = data; push('headline'); } else { S.score[key].logo = data; push('score'); } refresh(); }
+const kindOf = key => key === 'hl' ? 'logo' : 'escudo';
 
 function build() {
   $('app').innerHTML = html;
   document.querySelectorAll('[data-p]').forEach(el => {
     const isText = el.type === 'text';
     el.addEventListener(isText ? 'change' : 'input', () => {
-      const v = el.type === 'checkbox' ? el.checked : (el.type === 'range' || el.type === 'number') ? +el.value : el.value;
+      let v;
+      if (el.type === 'checkbox') v = el.checked;
+      else if (el.hasAttribute('data-num')) {
+        v = parseFloat(String(el.value).replace(',', '.'));
+        if (isNaN(v)) { el.value = get(el.dataset.p); return; }
+        v = Math.max(+el.dataset.min, Math.min(+el.dataset.max, v)); el.value = v;
+      } else v = el.value;
       set(el.dataset.p, v); push(el.dataset.p.split('.')[0]);
-      const out = el.closest('label') && el.closest('label').querySelector('.v'); if (out) out.textContent = el.value;
     });
   });
+  wireSteppers();
   $('btnH').onclick = () => { S.headline.visible = !S.headline.visible; push('headline'); refresh(); };
   $('btnS').onclick = () => { S.score.visible = !S.score.visible; push('score'); refresh(); };
-  $('stH').onclick = e => { e.stopPropagation(); S.headline.visible = !S.headline.visible; push('headline'); refresh(); };
-  $('stS').onclick = e => { e.stopPropagation(); S.score.visible = !S.score.visible; push('score'); refresh(); };
   $('btnF').onclick = () => { S.score.final = S.score.final || { label: 'RESULTADO FINAL' }; S.score.final.show = !S.score.final.show; push('score'); refresh(); };
   $('updH').onclick = () => { if (document.activeElement) document.activeElement.blur(); push('headline'); };
-  $('savePre').onclick = () => { if (!S.headline.title) return; S.presets.push({ title: S.headline.title, subtitle: S.headline.subtitle, tag: S.headline.tag || '' }); push('presets'); refresh(); };
+  $('savePre').onclick = () => { if (document.activeElement) document.activeElement.blur(); if (!S.headline.title) return; S.presets.push({ title: S.headline.title, subtitle: S.headline.subtitle }); push('presets'); refresh(); };
   document.querySelectorAll('[data-inc]').forEach(b => b.onclick = () => { const t = S.score[b.dataset.inc]; t.score = Math.max(0, t.score + +b.dataset.d); push('score'); refresh(); });
   document.querySelectorAll('[data-per]').forEach(b => b.onclick = () => { S.score.period = b.dataset.per; S.score.pens.show = b.dataset.per === 'PENALES'; push('score'); refresh(); });
   document.querySelectorAll('[data-reset]').forEach(b => b.onclick = () => {
     if (confirm('¿Restaurar los colores y estilos por defecto? (no borra tus textos, equipos ni logos)')) OV.resetDefaults(b.dataset.reset);
   });
-  document.querySelectorAll('[data-clear]').forEach(b => b.onclick = () => {
-    const k = b.dataset.clear; if (k === 'hl') { S.headline.logo = ''; push('headline'); } else { S.score[k].logo = ''; push('score'); } refresh();
+  document.querySelectorAll('[data-clear]').forEach(b => b.onclick = () => setImage(b.dataset.clear, ''));
+  document.querySelectorAll('[data-lib]').forEach(b => b.onclick = () => openPicker(kindOf(b.dataset.lib), data => setImage(b.dataset.lib, data)));
+  document.querySelectorAll('[data-up]').forEach(b => b.onclick = async () => {
+    const fs = await pickFile(false), r = await uploadFiles(fs, kindOf(b.dataset.up)); if (r[0]) setImage(b.dataset.up, r[0].data);
   });
+  $('libUp').onclick = async () => { const fs = await pickFile(true); await uploadFiles(fs, $('libKind').value); };
+  $('pkUp').onclick = async () => { const fs = await pickFile(false), r = await uploadFiles(fs, pkFilter === 'all' ? pkKind : pkFilter); if (r[0]) { const cb = pkCb; closePicker(); cb && cb(r[0].data); } };
+  $('pkClose').onclick = closePicker;
   document.querySelectorAll('[data-pen]').forEach(b => b.onclick = () => { const [sd, v] = b.dataset.pen.split(':'); S.score.pens[sd].push(v === '1'); push('score'); refresh(); });
   document.querySelectorAll('[data-penundo]').forEach(b => b.onclick = () => { S.score.pens[b.dataset.penundo].pop(); push('score'); refresh(); });
   $('penclr').onclick = () => { S.score.pens.home = []; S.score.pens.away = []; push('score'); refresh(); };
-  document.querySelectorAll('[data-clk]').forEach(b => b.onclick = () => {
-    const [a, v] = b.dataset.clk.split(':'); OV.clockAction(a, v ? +v : undefined);
-  });
+  document.querySelectorAll('[data-clk]').forEach(b => b.onclick = () => { const [a, v] = b.dataset.clk.split(':'); OV.clockAction(a, v ? +v : undefined); });
   $('setTb').onclick = () => {
     const raw = $('setT').value.trim(); let s = 0;
     if (raw.includes(':')) { const [m, sec] = raw.split(':'); s = (+m || 0) * 60 + (+sec || 0); } else s = (+raw || 0) * 60;
@@ -376,190 +480,81 @@ function build() {
   $('dir').onchange = () => OV.clockAction('dir', $('dir').value);
   $('swap').onclick = () => { const t = S.score.home; S.score.home = S.score.away; S.score.away = t; push('score'); refresh(); };
   $('reset').onclick = () => { S.score.home.score = 0; S.score.away.score = 0; push('score'); refresh(); };
-  ['home', 'away', 'hl'].forEach(sd => $('file_' + sd).addEventListener('change', e => {
-    const f = e.target.files[0]; if (!f) return;
-    const rd = new FileReader();
-    rd.onload = () => {
-      const img = new Image();
-      img.onload = () => {
-        const m = sd === 'hl' ? 1280 : 300, k = Math.min(1, m / Math.max(img.width, img.height));
-        const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
-        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-        const url = c.toDataURL('image/png');
-        if (sd === 'hl') { S.headline.logo = url; push('headline'); } else { S.score[sd].logo = url; push('score'); }
-        refresh(); e.target.value = '';
-      };
-      img.src = rd.result;
-    };
-    rd.readAsDataURL(f);
-  }));
-  buildExtras();
-  built = true;
+  $('svTH').onclick = () => saveTeam('home'); $('svTA').onclick = () => saveTeam('away');
+  $('svM').onclick = () => { ML.push({ home: teamCopy(S.score.home), away: teamCopy(S.score.away), title: S.score.title || '', venue: S.score.venue || '' }); saveList('savedMatches', ML); renderLists(); };
+  built = true; renderLists(); renderLib();
 }
-
-function readImage(file, max, done) {
-  const rd = new FileReader();
-  rd.onload = () => {
-    const img = new Image();
-    img.onload = () => {
-      const k = Math.min(1, max / Math.max(img.width, img.height));
-      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
-      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      done(c.toDataURL('image/png'));
-    };
-    img.src = rd.result;
-  };
-  rd.readAsDataURL(file);
-}
-
-// ----- biblioteca de equipos y partidos -----
-const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
-let teams = {}, matches = {}, editId = null, tLogo = '';
-const lib = (path, val) => OV.libSet(path, val).catch(() => showLogin('Inicia sesión para poder cambiar cosas'));
-const byName = () => Object.keys(teams).sort((a, b) => teams[a].name.localeCompare(teams[b].name, 'es'));
-const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-const btn = (text, fn, cls) => { const b = el('button', 'sm' + (cls ? ' ' + cls : ''), text); b.onclick = fn; return b; };
-const badge = t => { if (t && t.logo) { const i = el('img'); i.src = t.logo; i.alt = ''; return i; } const d = el('i'); d.style.background = t ? t.color : '#555'; return d; };
-const teamData = t => ({ name: t.name, short: t.short || '', color: t.color, logo: t.logo || '' });
-// guarda un equipo; si ya existe uno con el mismo nombre, lo actualiza
-function keepTeam(t, id) {
-  const name = (t.name || '').trim(); if (!name) return null;
-  id = id || Object.keys(teams).find(k => teams[k].name.trim().toLowerCase() === name.toLowerCase()) || OV.newId();
-  teams[id] = teamData(Object.assign({}, t, { name }));
-  lib('teams/' + id, teams[id]); return id;
-}
-function resetForm() {
-  editId = null; tLogo = ''; $('tName').value = ''; $('tShort').value = ''; $('tColor').value = '#1d4ed8';
-  $('tThumb').src = BLANK; $('tSave').textContent = '＋ Guardar equipo'; $('tCancel').style.display = 'none';
-}
-function useTeam(id, side) {
-  Object.assign(S.score[side], teamData(teams[id])); push('score'); refresh();
+// ----- equipos y partidos guardados
+let TL = [], ML = [];
+const asArr = v => Array.isArray(v) ? v : (v && typeof v === 'object' ? Object.values(v) : []);
+const saveList = (n, a) => OV.setList(n, a).catch(() => showLogin('Inicia sesión para poder guardar'));
+const teamCopy = t => ({ name: t.name || '', short: t.short || '', color: t.color || '#1d4ed8', logo: t.logo || '' });
+OV.watch('savedTeams', v => { TL = asArr(v); renderLists(); });
+OV.watch('savedMatches', v => { ML = asArr(v); renderLists(); });
+function saveTeam(sd) {
+  const t = teamCopy(S.score[sd]), k = TL.findIndex(x => (x.name || '').toLowerCase() === t.name.toLowerCase());
+  if (k >= 0) TL[k] = t; else TL.push(t);
+  saveList('savedTeams', TL); renderLists();
 }
 function loadMatch(m) {
-  const h = teams[m.home], a = teams[m.away]; if (!h || !a) return;
-  if (!confirm(`¿Cargar ${h.name} vs ${a.name}?\nSe ponen los goles en 0, los penales vacíos y el cronómetro en 00:00.`)) return;
-  const sc = S.score;
-  Object.assign(sc.home, teamData(h), { score: 0 }); Object.assign(sc.away, teamData(a), { score: 0 });
-  sc.title = m.title || ''; sc.venue = m.venue || ''; sc.period = '1ER TIEMPO';
-  sc.pens = { show: false, home: [], away: [] }; if (sc.final) sc.final.show = false;
-  push('score'); OV.clockAction('reset'); refresh(); scrollTo({ top: 0, behavior: 'smooth' });
+  if (S.score.visible && !confirm('El marcador está al aire. ¿Cargar este partido ahora?')) return;
+  Object.assign(S.score.home, teamCopy(m.home), { score: 0 }); Object.assign(S.score.away, teamCopy(m.away), { score: 0 });
+  S.score.title = m.title || ''; S.score.venue = m.venue || ''; S.score.period = '1ER TIEMPO';
+  S.score.pens = { show: false, home: [], away: [] }; S.score.final = Object.assign(S.score.final || {}, { show: false });
+  push('score'); OV.clockAction('reset'); refresh();
 }
-function renderLib() {
-  if (!built) return;
-  const tb = $('teams'); tb.textContent = '';
-  byName().forEach(id => {
-    const t = teams[id], row = el('div', 'item'), acts = el('div', 'acts');
-    acts.append(btn('Local', () => useTeam(id, 'home'), 'pri'), btn('Visita', () => useTeam(id, 'away'), 'pri'),
-      btn('✎', () => { editId = id; tLogo = t.logo || ''; $('tName').value = t.name; $('tShort').value = t.short || ''; $('tColor').value = t.color; $('tThumb').src = tLogo || BLANK; $('tSave').textContent = '✔ Actualizar equipo'; $('tCancel').style.display = ''; $('tName').scrollIntoView({ block: 'center' }); }),
-      btn('×', () => {
-        if (!confirm(`¿Borrar ${t.name} de la lista? También se borran sus partidos guardados.`)) return;
-        Object.keys(matches).forEach(k => { if (matches[k].home === id || matches[k].away === id) lib('matches/' + k, null); });
-        if (editId === id) resetForm(); lib('teams/' + id, null);
-      }));
-    row.append(badge(t), el('div', 'nm', t.name), acts); tb.append(row);
+function renderLists() {
+  const tb = $('teamsList'), mb = $('matchList'); if (!tb || !mb || !S) return;
+  const btn = (txt, fn) => { const b = document.createElement('button'); b.className = 'sm'; b.textContent = txt; b.onclick = fn; return b; };
+  const thumb = src => { const i = document.createElement('img'); i.className = 'thumb'; i.style.cssText = 'width:34px;height:34px'; i.src = src || BLANK; return i; };
+  const label = txt => { const sp = document.createElement('span'); sp.style.cssText = 'flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap'; sp.textContent = txt; return sp; };
+  tb.innerHTML = ''; mb.innerHTML = '';
+  TL.forEach((t, i) => {
+    const d = document.createElement('div'); d.className = 'pre';
+    d.append(thumb(t.logo), label(t.name),
+      btn('Local', () => { Object.assign(S.score.home, teamCopy(t)); push('score'); refresh(); }),
+      btn('Visit.', () => { Object.assign(S.score.away, teamCopy(t)); push('score'); refresh(); }),
+      btn('×', () => { TL.splice(i, 1); saveList('savedTeams', TL); renderLists(); }));
+    tb.append(d);
   });
-  if (!tb.children.length) tb.append(el('div', 'hint', 'Todavía no hay equipos guardados.'));
-  ['mHome', 'mAway'].forEach(sid => {
-    const s = $(sid), v = s.value; s.textContent = '';
-    s.add(new Option('— elegir —', ''));
-    byName().forEach(id => s.add(new Option(teams[id].name, id)));
-    s.value = teams[v] ? v : '';
+  ML.forEach((m, i) => {
+    const d = document.createElement('div'); d.className = 'pre';
+    const b = document.createElement('button'); b.className = 'ld'; b.style.cssText = 'display:flex;align-items:center;gap:6px';
+    b.append(thumb(m.home.logo), label(m.home.name + ' vs ' + m.away.name), thumb(m.away.logo)); b.onclick = () => loadMatch(m);
+    const x = btn('×', () => { if (confirm('¿Borrar este partido guardado?')) { ML.splice(i, 1); saveList('savedMatches', ML); renderLists(); } }); x.style.minHeight = '44px';
+    d.append(b, x); mb.append(d);
   });
-  const mb = $('matches'); mb.textContent = '';
-  Object.keys(matches).sort((a, b) => (matches[a].at || 0) - (matches[b].at || 0)).forEach(k => {
-    const m = matches[k], h = teams[m.home], a = teams[m.away]; if (!h || !a) return;
-    const row = el('div', 'item'), name = el('div', 'nm', `${h.name} vs ${a.name}`), acts = el('div', 'acts');
-    const info = [m.title, m.venue].filter(Boolean).join(' • '); if (info) name.append(el('small', '', info));
-    acts.append(btn('▶ Cargar', () => loadMatch(m), 'pri'), btn('×', () => { if (confirm('¿Borrar este partido de la lista?')) lib('matches/' + k, null); }));
-    row.append(badge(h), name, badge(a), acts); mb.append(row);
-  });
-  if (!mb.children.length) mb.append(el('div', 'hint', 'Todavía no hay partidos guardados.'));
-}
-function addMatch(home, away, title, venue) {
-  const id = OV.newId(); lib('matches/' + id, { home, away, title, venue, at: Date.now() });
-}
-function buildExtras() {
-  $('tUp').onclick = () => $('tFile').click();
-  $('tFile').onchange = e => { const f = e.target.files[0]; if (f) readImage(f, 300, u => { tLogo = u; $('tThumb').src = u; e.target.value = ''; }); };
-  $('tDel').onclick = () => { tLogo = ''; $('tThumb').src = BLANK; };
-  $('tCancel').onclick = resetForm;
-  $('tSave').onclick = () => {
-    if (!$('tName').value.trim()) return alert('Escribe el nombre del equipo');
-    keepTeam({ name: $('tName').value, short: $('tShort').value.trim() || $('tName').value.trim().slice(0, 3).toUpperCase(), color: $('tColor').value, logo: tLogo }, editId);
-    resetForm(); renderLib();
-  };
-  $('mAdd').onclick = () => {
-    const h = $('mHome').value, a = $('mAway').value;
-    if (!h || !a || h === a) { $('dTeams').open = true; return alert('Elige dos equipos distintos. Si no aparecen, guárdalos primero en "Equipos guardados".'); }
-    addMatch(h, a, $('mTitle').value.trim(), $('mVenue').value.trim()); $('mHome').value = $('mAway').value = '';
-  };
-  $('mCur').onclick = () => {
-    const h = keepTeam(S.score.home), a = keepTeam(S.score.away);
-    if (!h || !a || h === a) return alert('Los dos equipos necesitan nombres distintos');
-    addMatch(h, a, S.score.title || '', S.score.venue || ''); renderLib();
-  };
-  document.querySelectorAll('[data-keep]').forEach(b => b.onclick = () => {
-    if (!keepTeam(S.score[b.dataset.keep])) return;
-    renderLib(); b.textContent = '✔ Guardado'; setTimeout(() => b.textContent = '💾 Guardar este equipo en la lista', 1500);
-  });
-  $('goalTest').onclick = () => { S.score.goalTest = Date.now(); push('score'); };
-  document.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => {
-    const [dx, dy] = b.dataset.mv.split(',').map(Number), h = S.headline, c = h.logoSide || 'tr';
-    const lim = v => Math.max(-400, Math.min(900, v));
-    h.logoX = lim(+h.logoX + (c[1] === 'l' ? dx : -dx)); h.logoY = lim(+h.logoY + (c[0] === 't' ? dy : -dy));
-    push('headline'); refresh();
-  });
-  $('tThumb').src = BLANK;
-  setTimeout(() => {
-    OV.watch('teams', v => { teams = v || {}; renderLib(); });
-    OV.watch('matches', v => { matches = v || {}; renderLib(); });
-  });
+  if (!TL.length) tb.innerHTML = '<div class="hint">Aún no hay equipos guardados.</div>';
+  if (!ML.length) mb.innerHTML = '<div class="hint">Aún no hay partidos guardados. Arma un partido y toca "Guardar partido actual".</div>';
 }
 
 function setTab(t) {
   tab = t;
-  $('pH').style.display = t === 'H' ? '' : 'none'; $('pS').style.display = t === 'S' ? '' : 'none';
-  $('tabH').classList.toggle('act', t === 'H'); $('tabS').classList.toggle('act', t === 'S');
+  ['H', 'S', 'L'].forEach(k => { $('p' + k).style.display = t === k ? '' : 'none'; $('tab' + k).classList.toggle('act', t === k); });
 }
-$('tabH').onclick = () => setTab('H'); $('tabS').onclick = () => setTab('S');
+$('tabH').onclick = () => setTab('H'); $('tabS').onclick = () => setTab('S'); $('tabL').onclick = () => setTab('L');
 
-let outSize = '1080x720', baseW = 0, baseH = 0;
+// vista previa 1080x720 (3:2); en celular máx. 30 % de la altura de pantalla y fija arriba
 function fitPreview() {
-  const [W, H] = outSize === 'auto' ? [1920, 1080] : outSize.split('x').map(Number);
-  const box = $('pvbox'), f = $('pv');
-  box.style.aspectRatio = W + ' / ' + H;
-  const mobile = matchMedia('(max-width:1000px)').matches;
-  if (innerWidth !== baseW) { baseW = innerWidth; baseH = 0; }
-  baseH = Math.max(baseH, innerHeight); // el teclado no achica la vista previa
-  // en celular: como máximo ~28% del alto de la pantalla
-  box.style.width = mobile ? Math.min($('pvbox').parentNode.clientWidth - 28, Math.round(baseH * .28 * W / H)) + 'px' : '';
-  const row = $('outrow'), home = mobile ? document.querySelector('.left') : document.querySelector('.right');
-  if (row.parentNode !== home) { if (mobile) home.append(row); else home.insertBefore(row, box); }
-  const mb = document.querySelector('.modebar').offsetHeight; if (mb) document.documentElement.style.setProperty('--mbh', mb + 'px');
-  f.style.width = W + 'px'; f.style.height = H + 'px';
-  f.style.transform = `scale(${box.clientWidth / W})`;
+  const W = 1080, H = 720;
+  const box = $('pvbox'), f = $('pv'), p = $('pvsticky'), cs = getComputedStyle(p);
+  const mobile = innerWidth <= 1000;
+  document.documentElement.style.setProperty('--mbh', document.querySelector('.modebar').offsetHeight + 'px');
+  const avail = p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const w = Math.max(120, Math.min(avail, innerHeight * (mobile ? 0.30 : 0.70) * W / H));
+  box.style.width = w + 'px'; f.style.transform = `scale(${w / W})`;
 }
-OV.watch('output', v => { outSize = (v && v.size) || '1080x720'; $('outsel').value = outSize; fitPreview(); });
-$('outsel').onchange = () => { outSize = $('outsel').value; fitPreview(); OV.setOutput(outSize).catch(() => showLogin('Inicia sesión para poder cambiar cosas')); };
 addEventListener('resize', fitPreview); fitPreview();
-// al escribir en el celular se esconden las pestañas para dejar más espacio
-const isTyping = e => e && e.matches && e.matches('input[type=text],input[type=email],input[type=password]');
-document.addEventListener('focusin', e => { if (isTyping(e.target)) document.body.classList.add('typing'); });
-document.addEventListener('focusout', () => setTimeout(() => { if (!isTyping(document.activeElement)) document.body.classList.remove('typing'); }, 150));
 
-function links(ips) {
-  const items = [['Enlace para Prism (titular + marcador)', new URL('overlay.html', location.href).href]];
-  const box = $('links'); box.innerHTML = '';
-  items.forEach(([n, u]) => {
-    const d = document.createElement('div'); d.className = 'lk';
-    d.innerHTML = `<b>${n}:</b> <code>${u}</code>`;
-    const b = document.createElement('button'); b.className = 'sm'; b.textContent = 'Copiar';
-    b.onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => { b.textContent = '¡Copiado!'; setTimeout(() => b.textContent = 'Copiar', 1200); }).catch(() => prompt('Copia este enlace:', u)); };
-    d.append(b); box.append(d);
-  });
-  $('pvInfo').textContent = 'En Prism: Widget → Web Page → pega el enlace, ancho 1080 y alto 720. Un solo enlace sirve para titular y marcador: préndelos o apágalos aquí con los botones grandes de arriba.';
+function links() {
+  const u = new URL('overlay.html', location.href).href, box = $('links'); box.innerHTML = '';
+  const d = document.createElement('div'); d.className = 'lk'; d.innerHTML = `<b>Enlace para Prism:</b> <code>${u}</code>`;
+  const b = document.createElement('button'); b.className = 'sm'; b.textContent = 'Copiar';
+  b.onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => { b.textContent = '¡Copiado!'; setTimeout(() => b.textContent = 'Copiar', 1200); }).catch(() => prompt('Copia este enlace:', u)); };
+  d.append(b); box.append(d);
+  $('pvInfo').textContent = 'En Prism: Widget → Web Page → pega el enlace. El tamaño se adapta solo al del widget. Un solo enlace sirve para titular y marcador.';
 }
-links([]);
+links();
 
 setInterval(() => {
   if (!S) return;
@@ -581,7 +576,6 @@ OV.subscribe(d => {
   }
   if (!built) build();
   refresh(); fitPreview();
-  // base de datos vacía: ofrece cargar tu diseño actual (estado.json)
   if (!offered && OV.isEmpty()) { offered = true; OV.onAuth(u => { if (u && OV.isEmpty() && confirm('La base de datos está vacía. ¿Cargar tu diseño actual (estado.json: logos, colores, equipos)?')) OV.importState().catch(() => alert('No se pudo leer estado.json')); }); }
 });
 </script></body></html>

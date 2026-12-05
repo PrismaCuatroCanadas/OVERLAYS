@@ -43,20 +43,12 @@ html,body{margin:0;padding:0;background:transparent;overflow:hidden}
 #fscore .fdash{font-size:150px;opacity:.7}
 #finfo{margin-top:26px;font-size:30px;letter-spacing:3px;opacity:.9}
 #fpens{margin-top:12px;font-size:36px;font-weight:700;letter-spacing:3px;color:#fde047}
-#goal{position:absolute;left:0;right:0;text-align:center;opacity:0;transition:opacity .4s ease;pointer-events:none}
+#goal{position:absolute;left:0;right:0;text-align:center;opacity:0;pointer-events:none;transition:opacity .4s ease}
 #goal.show{opacity:1}
-#gbox{display:inline-block;position:relative;overflow:hidden;padding:6px 26px;font-size:34px;font-weight:800;letter-spacing:2px;color:#fff;text-transform:uppercase;border-radius:8px;background-size:100% 200%;text-shadow:0 2px 6px rgba(0,0,0,.75);box-shadow:0 4px 12px rgba(0,0,0,.3)}
-#goal.show #gbox{animation:gin .55s cubic-bezier(.2,1.5,.4,1) both,gflow 1.3s linear infinite}
-.gw{display:inline-block;white-space:nowrap}
-.gl{display:inline-block}
-#goal.show .gl{animation:gdrop .5s cubic-bezier(.2,1.7,.4,1) both,gjump 1.2s ease-in-out infinite}
-#gbox::after{content:'';position:absolute;top:0;bottom:0;left:-40%;width:25%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent)}
-#goal.show #gbox::after{animation:gshine 1.6s ease-in-out .5s infinite}
-@keyframes gin{0%{transform:scale(.3,.1);opacity:0}100%{transform:scale(1);opacity:1}}
-@keyframes gflow{from{background-position:0 0}to{background-position:0 200%}}
-@keyframes gdrop{0%{transform:translateY(-130%) scale(1.6);opacity:0}100%{transform:none;opacity:1}}
-@keyframes gjump{0%,40%,100%{translate:0 0}20%{translate:0 -6px}}
-@keyframes gshine{0%{left:-40%}60%,100%{left:130%}}
+#goal span{display:inline-block;padding:7px 29px;font-size:36px;font-weight:800;letter-spacing:2px;color:#fff;text-transform:uppercase;border-radius:8px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45));text-shadow:0 2px 4px rgba(0,0,0,.5)}
+#goal.show span{animation:goalIn .7s cubic-bezier(.2,1.3,.35,1) both,goalGlow 1.3s ease-in-out .7s infinite}
+@keyframes goalIn{0%{opacity:0;transform:scale(2.2) translateY(-20px);letter-spacing:14px}55%{opacity:1;transform:scale(.92)}75%{transform:scale(1.06)}100%{opacity:1;transform:scale(1);letter-spacing:2px}}
+@keyframes goalGlow{0%,100%{filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}50%{filter:drop-shadow(0 0 16px rgba(255,255,255,.75))}}
 </style></head>
 <body>
 <div id="stage"><div id="pos">
@@ -72,7 +64,7 @@ html,body{margin:0;padding:0;background:transparent;overflow:hidden}
     <div class="info" id="infoB"></div>
     <div id="pens"><div class="pg" id="pg_h"></div><div class="pg" id="pg_a"></div></div>
   </div>
-  <div id="goal"><div id="gbox"></div></div>
+  <div id="goal"><span></span></div>
 </div>
 <div id="final"><div id="fcard">
   <div id="flabel"></div>
@@ -86,7 +78,7 @@ html,body{margin:0;padding:0;background:transparent;overflow:hidden}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="firebase-config.js"></script>
-<script src="backend.js?v=2"></script>
+<script src="backend.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 function rgba(hex, a) {
@@ -115,32 +107,20 @@ function fillPens(id, arr, color) {
   for (let i = 0; i < n; i++) h += i < arr.length ? (arr[i] ? `<div class="dot g">${OK}</div>` : `<div class="dot m">${NO}</div>`) : '<div class="dot e"></div>';
   el.innerHTML = h;
 }
-// mezcla un color con blanco (k>0) o negro (k<0)
-function tone(hex, k, a) {
-  const m = rgba(hex, 1).match(/\d+/g).slice(0, 3).map(Number);
-  return `rgba(${m.map(v => Math.round(k > 0 ? v + (255 - v) * k : v * (1 + k))).join(',')},${a})`;
+// aclara (f>0) u oscurece (f<0) un color #hex
+function shade(hex, f) {
+  let h = hex.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join('');
+  const n = parseInt(h, 16), m = f >= 0 ? 255 : 0, k = Math.abs(f);
+  return [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => Math.round(v + (m - v) * k));
 }
 function flash(team) {
-  const g = $('goal'), box = $('gbox'), st = S.score.style;
-  const a = (st.goalOpacity == null ? 70 : st.goalOpacity) / 100;
-  // degradado vertical que se va moviendo de arriba hacia abajo
-  const lo = tone(team.color, -.55, a), mid = tone(team.color, 0, a), hi = tone(team.color, .45, a);
-  box.style.backgroundImage = `linear-gradient(180deg,${lo} 0%,${mid} 15%,${hi} 25%,${mid} 35%,${lo} 50%,${mid} 65%,${hi} 75%,${mid} 85%,${lo} 100%)`;
-  box.style.zoom = (st.goalScale || 100) / 100;
-  box.textContent = '';
-  let i = 0;
-  ('¡GOL! ' + team.name).split(' ').filter(Boolean).forEach((word, n) => {
-    if (n) box.append(' ');
-    const w = document.createElement('span'); w.className = 'gw';
-    [...word].forEach(ch => {
-      const l = document.createElement('span'); l.className = 'gl'; l.textContent = ch;
-      l.style.animationDelay = `${(.15 + i * .045).toFixed(3)}s, ${(1 + i * .045).toFixed(3)}s`; i++;
-      w.append(l);
-    });
-    box.append(w);
-  });
-  g.classList.remove('show'); void g.offsetWidth; // reinicia la animación si hay dos goles seguidos
-  g.classList.add('show'); clearTimeout(goalT);
+  const g = $('goal'), sp = g.querySelector('span'), st = S.score.style;
+  const op = (st.goalBgOpacity == null ? 70 : st.goalBgOpacity) / 100, gs = (st.goalScale == null ? 85 : st.goalScale) / 100;
+  sp.textContent = '¡GOL! ' + team.name;
+  // fondo semitransparente con degradado vertical (arriba más claro → abajo más oscuro)
+  sp.style.background = `linear-gradient(180deg,rgba(${shade(team.color, .25)},${op}),rgba(${shade(team.color, -.35)},${op}))`;
+  sp.style.fontSize = (42 * gs) + 'px'; sp.style.padding = `${(8 * gs).toFixed(1)}px ${Math.round(34 * gs)}px`;
+  g.classList.remove('show'); void g.offsetWidth; g.classList.add('show'); clearTimeout(goalT);
   goalT = setTimeout(() => g.classList.remove('show'), 5000);
 }
 
@@ -186,13 +166,11 @@ function render(d) {
   const pe = sc.pens;
   if (pe && pe.show) { $('pens').style.display = 'flex'; fillPens('pg_h', pe.home || [], sc.home.color); fillPens('pg_a', pe.away || [], sc.away.color); }
   else $('pens').style.display = 'none';
-  if (prev && sc.goalTest && sc.goalTest !== prev.test) flash(sc.home); // botón "Probar" del panel
-  else if (prev && st.goalFlash && sc.visible && !fin && !(pe && pe.show)) {
-    // solo si es el mismo equipo (al cargar o intercambiar equipos no cuenta como gol)
-    if (sc.home.score > prev.h && sc.home.name === prev.hn) flash(sc.home);
-    else if (sc.away.score > prev.a && sc.away.name === prev.an) flash(sc.away);
+  if (prev && st.goalFlash && sc.visible && !fin && !(pe && pe.show)) {
+    if (sc.home.score > prev.h) flash(sc.home);
+    else if (sc.away.score > prev.a) flash(sc.away);
   }
-  prev = { h: sc.home.score, a: sc.away.score, hn: sc.home.name, an: sc.away.name, test: sc.goalTest };
+  prev = { h: sc.home.score, a: sc.away.score };
   renderFinal(sc, st, fin);
   fitNames();
 }
